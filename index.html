@@ -216,7 +216,7 @@ kbd{display:none;font:inherit;font-size:9px;line-height:1;background:var(--navy)
 #thhand{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;white-space:nowrap;background:rgba(27,36,64,.92);color:#ffe9b0;border:2px solid var(--brass);padding:6px 14px;font-size:14px;z-index:2;pointer-events:none}
 #thmore{position:absolute;right:7px;bottom:3px;font-style:normal;font-size:11px;color:var(--brassD);animation:thb .7s steps(2) infinite}@keyframes thb{50%{transform:translateY(3px)}}
 .rplank{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:46px;padding:2px 6px;position:relative;white-space:nowrap}.rplank+button{flex:none;white-space:nowrap}@media (max-height:480px){.rplank{gap:4px;font-size:12px}.rplank kbd{display:none}}.rplank.no{filter:grayscale(.8);opacity:.6}.rplank.ready{animation:rpk .8s steps(2) infinite}@keyframes rpk{50%{box-shadow:0 0 0 3px #ffe28a}}.rplank.hit{transform:translateY(2px)}
-#thskip{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top,0px));font:inherit;font-size:11px;color:#f4e9c8;background:rgba(27,36,64,.88);border:2px solid var(--brassD);padding:7px 10px;min-height:0;z-index:2;box-shadow:none}
+#theater #thskip.ask{background:var(--brass);color:#1b2440;border-color:#f4e9c8}#thskip{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top,0px));font:inherit;font-size:11px;color:#f4e9c8;background:rgba(27,36,64,.88);border:2px solid var(--brassD);padding:7px 10px;min-height:0;z-index:2;box-shadow:none}
 #thletter{position:absolute;inset:0;z-index:3;display:none;align-items:center;justify-content:center;background:rgba(8,6,16,.82);padding:14px}
 #thletter .sheet{background:#efe4c4;border:1px solid #b9a678;box-shadow:4px 5px 0 rgba(0,0,0,.5);max-width:370px;width:100%;padding:16px 18px 12px;transform:rotate(-1.2deg);color:#3a2c24}
 #thletter small{display:block;font-size:10px;letter-spacing:.08em;color:#8a7650;margin-bottom:9px;text-transform:uppercase}
@@ -227,8 +227,20 @@ kbd{display:none;font:inherit;font-size:9px;line-height:1;background:var(--navy)
 #thchoice h3{color:var(--brassL);margin:0 0 4px;text-align:center;font-size:15px;letter-spacing:.06em}
 #thchoice button{font:inherit;width:100%;max-width:370px;text-align:left;padding:9px 11px;min-height:58px;background:var(--parch);border:3px solid var(--brass);box-shadow:0 0 0 2px #000;color:var(--ink)}#thchoice button b{display:block;font-size:14px}#thchoice button span{display:block;font-size:11.5px;font-weight:400;margin-top:3px}
 /* the chapter goal under the HUD, and the Journal */
-#goal{pointer-events:auto;display:none;align-items:center;gap:6px;max-width:100%;font:inherit;font-size:11px;text-align:left;color:#f4e9c8;background:rgba(27,36,64,.86);border:2px solid var(--brassD);box-shadow:none;padding:3px 7px;min-height:0;margin-top:3px;text-shadow:none}#goal b{color:var(--brassL);white-space:nowrap}#goal span{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#goal.new{border-color:var(--brassL);animation:gl 1s steps(2) infinite}@keyframes gl{50%{background:rgba(122,82,28,.9)}}
-#goal i{display:block;height:5px;width:70px;flex:0 0 auto;background:rgba(255,255,255,.2);font-style:normal}#goal i u{display:block;height:100%;background:var(--brassL)}#goal.bad i u{background:var(--red)}
+#goal{pointer-events:auto;display:none;align-items:center;gap:6px;max-width:100%;font:inherit;font-size:11px;text-align:left;color:#f4e9c8;background:rgba(27,36,64,.86);border:2px solid var(--brassD);box-shadow:none;padding:3px 7px;min-height:0;margin-top:3px;text-shadow:none}#goal b{color:var(--brassL);white-space:nowrap}#goal span{font-weight:400;white-space:nowrap;flex:0 0 auto}@media (max-height:430px){#goal{font-size:10px;gap:5px}}#goal.new{border-color:var(--brassL);animation:gl 1s steps(2) infinite}@keyframes gl{50%{background:rgba(122,82,28,.9)}}
+#goal i:not(.ic){display:block;height:5px;width:70px;min-width:14px;flex:0 1 70px;background:rgba(255,255,255,.2);font-style:normal}#goal i u{display:block;height:100%;background:var(--brassL)}#goal.bad i u{background:var(--red)}
+#goal em{display:flex;gap:1px;flex:0 0 auto;margin:-1px 0}#goal em .ic{width:15px;height:15px;margin:0}
+/* the board on top of the Journal, and the card when one need is met */
+#app.goal #card{top:calc(110px + env(safe-area-inset-top,0px));max-height:calc(100% - 118px - env(safe-area-inset-top,0px))}
+.gaim{margin:-2px 0 8px}.gnow,.gneed,.gprize{border:2px solid var(--brassD);background:var(--parch2);padding:8px 9px;margin-bottom:7px}.gnow{background:#1b2440;color:#f4e9c8;border-color:var(--brassL)}
+.gnow small,.gneed>small,.gpay small,#gdone small{display:block;font-size:10px;letter-spacing:.08em;color:#8a7650}.gnow small,#gdone small{color:var(--brassL)}.gnow>b{display:block;font-size:15px;line-height:1.25;margin:2px 0}.gnow p{margin:0;font-weight:400;font-size:12px}.gnow p.then{color:#b9b3a4;margin-top:4px}.gnow button{width:100%;margin-top:8px}
+.gbar{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px}.gbar i,.gneed i:not(.ic){display:block;flex:1;height:8px;background:rgba(255,255,255,.18);border:1px solid rgba(0,0,0,.45)}.gbar u,.gneed i u{display:block;height:100%;background:var(--brassL)}.gbar span{white-space:nowrap}
+.gpay{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px;font-size:12px}.gpay span{display:flex;align-items:center;gap:4px}.gpay img{width:32px;height:32px;image-rendering:pixelated;border:1px solid var(--brassD)}.gpay em{font-style:normal;font-weight:400;line-height:1.2}
+.gneed>div{display:flex;align-items:center;gap:8px;padding:5px 0 0;font-size:12px}.gneed .glamp{width:30px;height:30px;margin:0;flex:0 0 auto}.gneed span{flex:1.7;line-height:1.2}.gneed span em{display:block;font-style:normal;font-weight:400;font-size:11px;color:#6b5a3e}.gneed i:not(.ic){background:rgba(60,44,28,.25);max-width:90px}.gneed i.none{visibility:hidden}.gneed>div>b{width:52px;text-align:right;white-space:nowrap}
+.gprize small{flex:0 0 100%;font-size:10px;letter-spacing:.08em;font-weight:700;color:#8a7650;margin-bottom:-3px}.gprize{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12px;font-weight:400}.gprize span{flex:1;line-height:1.3}.gprize .gnote{width:30px;height:30px;margin:0;flex:0 0 auto}.gold{margin-top:12px!important}
+#gdone{position:absolute;left:6px;right:6px;top:calc(36px + env(safe-area-inset-top,0px));max-width:420px;z-index:6;pointer-events:none;display:none;align-items:center;gap:9px;padding:7px 10px;background:#1b2440;border:2px solid var(--brassL);box-shadow:0 0 0 2px #000;color:#f4e9c8;font-size:12px}
+#gdone.on{display:flex;animation:gin .25s steps(4)}@keyframes gin{from{transform:translateY(-24px);opacity:0}}#gdone .gt{flex:1;min-width:0}#gdone.end{flex-wrap:wrap}#gdone.end .gpay{flex:0 0 100%;max-width:none;justify-content:flex-start;gap:6px 14px;border-top:1px solid var(--brassD);padding-top:7px}#gdone .gt b{display:block;font-size:13px;line-height:1.2}#gdone .gt span{font-weight:400;white-space:nowrap}@media (max-height:430px){#gdone{font-size:11px;padding:5px 8px;gap:7px}#gdone .gt b{font-size:12px}#gdone .gl,#gdone .gl .ic{width:30px!important;height:30px!important}}#gdone .gpay{margin:0;max-width:52%;flex:0 1 auto;justify-content:flex-end}
+#gdone .gl{position:relative;width:45px;height:45px;flex:0 0 auto}#gdone .gl .ic{position:absolute;inset:0;width:45px;height:45px;margin:0}#gdone .gl .ic+.ic{animation:glit .9s steps(1) both}@keyframes glit{0%,38%{opacity:0}40%,48%{opacity:1}50%,56%{opacity:0}58%,to{opacity:1}}
 #app.fight #goal{display:none!important}
 #app.road #goal{display:none!important}#app.battle.road #dHint{white-space:normal;font-size:12px;line-height:1.15;max-height:28px}
 @media (max-width:720px){#app.battle.wide .dcard small{font-size:10px;letter-spacing:-.5px}#app.battle.wide .ditem small{letter-spacing:-.6px}}
@@ -254,6 +266,7 @@ kbd{display:none;font:inherit;font-size:9px;line-height:1;background:var(--navy)
     <div id="bell"><div class="ico"></div><div class="ring"></div><div class="lbl">TOLL</div><div class="key">SPACE</div></div>
     <div id="hand">&#9757;</div>
     <div id="toasts"></div>
+    <div id="gdone"></div>
     <div id="banner"></div>
     <div id="card"></div>
     <div id="side"><div id="cons"></div><button class="sbtn" id="bLure"></button><button class="sbtn" id="bAb"></button></div>
@@ -272,7 +285,7 @@ kbd{display:none;font:inherit;font-size:9px;line-height:1;background:var(--navy)
 /* The loading screen. It runs before the game's own script has arrived, so it is plain old JavaScript.
    BOOT.set(0..1, text) fills the bell: the first half is this file coming in, the rest is told by 90-main.js. */
 var BOOT = (function () {
-  var $ = function (id) { return document.getElementById(id); }, fill = document.querySelector('.bfill'), bar = document.querySelector('.bbar i'), size = +'6472849' || 6e6, at = 0, old = false;
+  var $ = function (id) { return document.getElementById(id); }, fill = document.querySelector('.bfill'), bar = document.querySelector('.bbar i'), size = +'6489487' || 6e6, at = 0, old = false;
   var g = $('bootbell').cloneNode(true); g.removeAttribute('id'); fill.appendChild(g);
   var B = { begun: false, set: function (p, text) { at = Math.max(at, Math.min(1, p)); fill.style.height = Math.round(at * 50) * 2 + '%'; bar.style.width = Math.round(at * 100) + '%'; if (text) $('bootmsg').textContent = text + ' ' + Math.round(at * 100) + '%'; },
     /* something is wrong: say so and offer another try */
@@ -1022,11 +1035,15 @@ CFG.HOW = {
      No ending is called true or bad.
    ===================================================================== */
 CFG.STORY = {
-  CHAPTERS: [{ n: 1, name: 'The Missing Warden', done: 'Ember is home. Six notes are still out there.' }, { n: 2, name: 'The River Road', at: 'in the Millrace', done: 'Rain is home. Five notes are still out there.' },
-    { n: 3, name: 'The Grey Stair', at: 'at Greywatch Quarry', done: 'Stone is home. So is Agathe. Four notes are still out there.' },
-    { n: 4, name: 'A Light at St. Lumen', at: 'on the spring road', done: 'Glass is home. Three notes are still out there.' }],
+  CHAPTERS: [{ n: 1, name: 'The Missing Warden', tone: 'ember', aim: 'Agathe never came home. Find her.', done: 'Ember is home. Six notes are still out there.' }, { n: 2, name: 'The River Road', tone: 'rain', aim: 'Agathe went down the river. Follow her.', at: 'at Millrace Night 1', done: 'Rain is home. Five notes are still out there.' },
+    { n: 3, name: 'The Grey Stair', tone: 'stone', aim: 'Something in the quarry is building a stair.', at: 'at Quarry Night 1', done: 'Stone is home. So is Agathe. Four notes are still out there.' },
+    { n: 4, name: 'A Light at St. Lumen', tone: 'glass', aim: 'Someone out there is signalling. Who?', at: 'on the spring road', done: 'Glass is home. Three notes are still out there.' }],
   NEXT: 'The Long Way Over',
-  hands: { wait: 7, again: 2.5, next: 0.8, tell: 4 }, choiceHold: 0.6,     /* seconds a choice ignores taps after it appears */
+  /* what 48-goals.js says. opens: the parts of the game that open on the way (Nights in CFG.UNLOCK): [on the strip, on the board]. show: seconds a "done" card stays */
+  GOALS: { show: 5, showEnd: 8, road: 'Take the tram out, level by level.', areas: ['Barley Reach', 'Millrace', 'Quarry'], opens: {
+    city: ['City', 'The city opens. The Woken can rebuild it.'], foundry: ['Foundry', 'The Foundry opens. It starts research.'], recast: ['Recast', 'You can melt the bell and pour it stronger.'], vigils: ['Vigils', 'Vigils open: three short fights a day.'],
+    moon: ['Moon Nights', 'Moon Nights begin, one day in seven.'], under: ['Undercroft', 'The way down to the Undercroft opens.'], long: ['Long Night', 'The Long Night opens. It has no last wave.'], pilgrim: ['Pilgrimages', 'Pilgrimages open: five maps in a row.'] } },
+  hands: { wait: 4, again: 1, next: 0.3, tell: 4, rest: 0.6, restGap: 0.35, restMax: 2, sure: 2.5, sureGap: 0.6 }, choiceHold: 0.6,     /* seconds a choice ignores taps after it appears */
   STEPS: [
     { id: 'hook',    kind: 'scene', night: 4,  name: 'The Empty Hook',        goal: 'Hold the wall until Dusk.' },
     { id: 'farm',    kind: 'stop',  night: 7,  stop: 'farm',   name: 'The Hale Farm',      goal: 'By day, win at Hollow Farmstead.' },
@@ -1136,11 +1153,18 @@ CFG.STORY = {
     crane: { name: 'The lunch pail',    opts: { bread: ['bread', 'You sent up bread and tea.'], lamp: ['signal', 'You sent up a signal lamp.'] } },
     lens:  { name: 'The lens',          opts: { gate: ['lensgate', 'You hung it over the gate.'], wall: ['lenswall', 'You mounted it on the wall.'] } },
   },
-  /* one-off rewards */
-  REWARD: { stone: 3, tramStone: 2, tramBrass: 5, lanternBrass: 6, quietBrass: 8, finaleBrass: 25,
-    puntSupplies: 60, ferryBrass: 10, stormBrass: 12, weirStone: 4, namesBrass: 15, finale2Brass: 40,
-    dustBrass: 14, tonsStone: 6, tonsBrass: 16, shaftStone: 4, shiftBrass: 20, finale3Brass: 60,
-    flashesBrass: 20, finale4Brass: 70 },
+  /* what a finished step pays: Brass, Stone, people and things (BOONS). pick: the choice made in its scene decides which boon.
+     48-chapter.js pays from this list and 48-goals.js shows it, so the two always agree */
+  PAYS: {
+    farm: { pick: { home: 'hales', stone: 'hales2' } }, mill: { boon: 'pim' }, tram: { stone: 2, brass: 5 }, silo: { pick: { grain: 'grain', burn: 'ash' } }, lantern: { boon: 'wick', brass: 6 },
+    chapel: { boon: 'hbell' }, quiet: { boon: 'band', brass: 8 }, saint: { boon: 'ribbon', brass: 25 },
+    lock: { boon: 'marlo' }, ferry: { brass: 10 }, barge: { pick: { bell: 'shipbell', oil: 'oil' } }, storm: { boon: 'tarp', brass: 12 }, weir: { boon: 'keystone', stone: 4 }, isle: { pick: { leave: 'islemusic', take: 'gram' } },
+    names: { boon: 'ledger', brass: 15 }, ferryman: { boon: 'lamp940', brass: 40 },
+    powder: { boon: 'hester' }, dust: { boon: 'screens', brass: 14 }, lodge: { pick: { tools: 'tools', plans: 'plans' } }, tons: { stone: 6, brass: 16 }, crane: { pick: { lamp: 'signal', bread: 'bread' } },
+    shaft: { boon: 'hum', stone: 4 }, shift: { boon: 'downtools', brass: 20 }, cairn: { boon: ['corwin', 'hook3'], brass: 60 },
+    lunches: { boon: 'jun' }, flashes: { brass: 20 }, answer: { pick: { wall: 'lenswall', gate: 'lensgate' }, boon: ['kit', 'glass'], brass: 70 },
+  },
+  REWARD: { stone: 3, puntSupplies: 60 },     /* the Hale farm's loaded stone; the punt, for a player who had already built one */
   /* the special Nights. They use the player's own wall, two Nights back from where they stand */
   NIGHTS: {
     back: 2, ease: 0.88, easeMin: 0.45,     /* each lost try thins the crowd a little */
@@ -7492,6 +7516,12 @@ ART_STEPS.push(() => {
   ico('n_stone', S => { S.rect(1, 3, 13, 11, M.stoneW); S.rect(1, 3, 13, 2, M.stoneW, 1); S.rect(1, 8, 13, 1, M.stoneD); S.rect(6, 3, 1, 5, M.stoneD); S.rect(10, 9, 1, 5, M.stoneD); S.rect(4, 9, 1, 5, M.stoneD); S.rect(2, 1, 11, 2, M.snow, 1); });
   ico('n_glass', S => { S.poly([[7, 0], [12, 5], [7, 14], [2, 5]], M.ice); S.line(7, 0, 7, 14, M.white); S.line(2, 5, 12, 5, M.iceD); }); ico('n_frost', S => { for (let k = 0; k < 6; k++) { const a = k * TAU / 6; S.line(7, 7, 7 + cos(a) * 6, 7 + sin(a) * 6, M.ice, 1); S.p(7 + cos(a + 0.4) * 4, 7 + sin(a + 0.4) * 4, M.white); } });
   ico('lamp', S => { S.rect(5, 0, 5, 2, M.iron); S.rect(4, 2, 7, 2, M.brass); S.rect(3, 4, 9, 8, M.glow); S.ball(7, 8, 2, 3, M.fire1, 1); S.rect(3, 4, 1, 8, M.brass); S.rect(11, 4, 1, 8, M.brass); S.rect(2, 12, 11, 2, M.brass); });
+  /* the lamps of a chapter's needs: lit with the flame standing and light on the frame, or cold, its glass dark and the shutter half down */
+  ico('lamp1', S => { S.rect(6, 0, 3, 1, M.brass, 1); S.rect(5, 1, 5, 2, M.brass); S.rect(3, 3, 9, 1, M.brass, 1); S.rect(3, 4, 9, 8, M.glow); S.rect(6, 5, 3, 6, M.fire1); S.rect(7, 4, 1, 6, M.glowW); S.rect(6, 8, 3, 2, M.glowW); S.rect(3, 4, 1, 8, M.brass, 1); S.rect(11, 4, 1, 8, M.brass); S.rect(2, 12, 11, 2, M.brass); S.rect(2, 12, 11, 1, M.brass, 1); for (const [x, y] of [[0, 5], [0, 9], [14, 5], [14, 9]]) S.rect(x, y, 1, 2, M.glow); });
+  ico('lamp0', S => { S.rect(6, 0, 3, 1, M.iron, 1); S.rect(5, 1, 5, 2, M.iron); S.rect(3, 3, 9, 1, M.iron, 1); S.rect(3, 4, 9, 8, M.navyD); S.rect(4, 4, 7, 3, M.iron, -1); S.rect(4, 6, 7, 1, M.iron); S.rect(7, 10, 1, 2, M.stoneD); S.line(5, 11, 7, 8, M.slate); S.rect(3, 4, 1, 8, M.iron, 1); S.rect(11, 4, 1, 8, M.iron); S.rect(2, 12, 11, 2, M.iron); S.rect(2, 12, 11, 1, M.iron, 1); });
+  /* the tower: an iron arm out over the road at belfry height, held by a tie rod, with seven hooks, one for each chapter, and the lamp that hangs there once it is done */
+  one('chrail', 60, 22, 0, 0, S => { S.line(1, 2, 36, 15, M.iron); S.rect(0, 0, 2, 4, M.iron, 1); S.rect(0, 16, 58, 2, M.iron); S.rect(0, 16, 58, 1, M.iron, 1); S.rect(35, 14, 3, 2, M.brass); S.rect(57, 15, 3, 4, M.brass); S.rect(58, 14, 1, 6, M.brass, 1); S.rect(0, 14, 2, 6, M.iron, 1); for (let i = 0; i < 7; i++) { S.rect(9 + i * 7, 18, 1, 2, M.brass); S.rect(10 + i * 7, 20, 1, 1, M.brass); } });
+  one('chlamp', 5, 8, 2, 0, S => { S.rect(2, 0, 1, 1, M.brass); S.rect(1, 1, 3, 1, M.brass); S.rect(0, 2, 5, 5, M.glow); S.rect(2, 3, 1, 3, M.glowW); S.rect(0, 2, 1, 5, M.brass); S.rect(4, 2, 1, 5, M.brass); S.rect(0, 7, 5, 1, M.brass); });
   ico('peal', S => { S.poly([[6, 1], [8, 1], [12, 10], [2, 10]], M.gold); S.rect(1, 10, 13, 2, M.brass); S.ball(7, 13, 2, 1.5, M.bronze, 1); S.rect(5, 4, 1, 5, M.glow); });
   for (let v = 0; v < 2; v++) ico('mitten' + v, S => { const m = v ? M.red : M.stoneD, c = v ? M.cream : M.grey; S.ball(8, 5, 4.5, 5, m, v ? 2 : 0); S.rect(4, 5, 9, 5, m); S.ball(3, 7, 2, 2.6, m, v ? 1 : 0); S.rect(4, 10, 9, 4, c); for (let x = 5; x < 13; x += 2) S.rect(x, 10, 1, 4, c, -1); if (v) { S.rect(6, 4, 5, 1, M.cream); S.p(8, 6, M.cream); } });
   for (let v = 0; v < 2; v++) ico('rstar' + v, S => { const pts = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i & 1 ? 3 : 7; pts.push([7 + cos(a) * r, 7.6 + sin(a) * r]); } S.poly(pts, v ? M.gold : M.navyD); if (v) { S.rect(6, 4, 2, 4, M.glow); } });
@@ -8429,7 +8459,7 @@ const Flow = {
     if (N.mode !== 'main') { if (N.spec.onEnd) N.spec.onEnd(N, win); N.summary.brass = N.brassN; this.checkPeals(); Store.save(); UI.nightSummary(N); return; }
     if (win) {
       stat('nights'); if (N.noise >= 5) stat('noise5'); if (N.over >= N.limit - 3) stat('close'); let brass = 0;
-      if (N.n > S.cleared) { brass += 1 + (N.bossType === 'titan' ? 5 : N.bossType === 'choir' ? 15 : 0); S.cleared = N.n; }
+      if (N.n > S.cleared) { brass += N.bossType === 'titan' ? this.titanBrass : N.bossType === 'choir' ? 16 : 1; S.cleared = N.n; }
       if (N.moon) { brass = brass * 2 + 2 * st.moon; stat('moons'); }
       brass = Math.round(brass * st.brass); S.brass += brass; N.brassN += brass;
       if (N.over <= N.limit / 2) S.reliable = Math.max(S.reliable, N.n);
@@ -8440,9 +8470,10 @@ const Flow = {
     r.time += N.t; N.summary.brass = N.brassN; this.checkUnlocks(); this.checkPeals(); Store.save(); UI.nightSummary(N); STORY.nightEnd(N, win);
   },
   afterNight(N) { if (N.spec.next) N.spec.next(N); else this.startMain(); },
+  titanStone: () => 2 + Math.round(G.st.stoneAdd), titanBrass: 6,   /* Stone for every Titan; Brass for a Titan's Night, the first time. The Journal shows both */
   bossKilled(b) {
     const N = G.night; if (N.mode !== 'main') return; const add = Math.round(G.st.stoneAdd);
-    if (b.titan) { S.run.stone += 2 + add; N.stoneN = 2 + add; stat('titans'); FX.text(b.x, 8, 0, '+' + (2 + add) + ' STONE', 1); }
+    if (b.titan) { const n = this.titanStone(); S.run.stone += n; N.stoneN = n; stat('titans'); FX.text(b.x, 8, 0, '+' + n + ' STONE', 1); }
     else { S.run.stone += 3 + add; N.stoneN = 3 + add; stat('choirs'); const tone = N.A.tone, w = ['anselm', 'gunnar', 'twins'][N.ai];
       if (!S.tones[tone]) { S.tones[tone] = 1; if (S.chord.length < this.chordSlots()) S.chord.push(tone); UI.toast('The ' + CFG.TONES[tone].name + ' Tone returns to Old Mercy'); }
       if (w && !S.wardens[w]) { S.wardens[w] = { oath: 0 }; UI.toast(CFG.WARDENS[w].name + ' joins as a Warden'); }
@@ -8983,51 +9014,25 @@ const CH = (() => {
   let busy = false, stopWon = null, queued = false, newT = 0, goalKey = '', hintT = 0;
   const cur = () => STEPS[S.story.step] || null;   /* a save that finished an older, shorter story simply carries on */
   const chOf = st => C.CHAPTERS[((st && st.ch) || 1) - 1];
-  const nightName = n => { const I = nightInfo(n); return I.ai ? I.A.name + ' Night ' + I.an : 'Night ' + n; };
   /* from Chapter Four a step also waits: for `gap` won Nights after the step before it, and for a tap on the strip */
   const wins = () => S.stats.nights | 0, waitN = st => st && st.gap ? Math.max(0, (S.story.gate | 0) - wins()) : 0;
   const reached = st => !!st && S.tut >= 13 && S.bestNight >= st.night, open = st => reached(st) && !waitN(st);
-  const nights = n => n === 1 ? 'one more Night' : n + ' more Nights';
   /* the choice made at a step: the stored pick, else the boon that proves it */
   const picked = id => { const P = C.PICKS[id], k = S.story.pick[id]; if (!P) return null; if (k && P.opts[k]) return k; for (const o in P.opts) if (S.story.boons[P.opts[o][0]]) return o; return null; };
   const stepOf = id => STEPS.find(s => s.id === id);
   const boon = id => { S.story.boons[id] = 1; calcStats(); };
 
-  /* what each finished step leaves behind. k is the choice made in the scene, if it had one */
-  const AFTER = {
-    farm(k) { S.story.pick.farm = k; if (k === 'stone') { boon('hales2'); S.run.stone += C.REWARD.stone; } else boon('hales'); },
-    mill() { boon('pim'); },
-    tram() { S.run.stone += C.REWARD.tramStone; S.brass += C.REWARD.tramBrass; },
-    silo(k) { S.story.pick.silo = k; boon(k === 'burn' ? 'ash' : 'grain'); },
-    lantern() { boon('wick'); S.brass += C.REWARD.lanternBrass; },
-    chapel() { boon('hbell'); },
-    quiet() { boon('band'); S.brass += C.REWARD.quietBrass; },
-    saint() { boon('ribbon'); S.brass += C.REWARD.finaleBrass; },
-    /* Chapter Two */
-    lock() { boon('marlo'); const sh = S.day.shed; if (sh.punt) S.day.supplies += C.REWARD.puntSupplies; else sh.punt = 1; },
-    ferry() { S.brass += C.REWARD.ferryBrass; },
-    barge(k) { S.story.pick.barge = k; boon(k === 'bell' ? 'shipbell' : 'oil'); },
-    storm() { boon('tarp'); S.brass += C.REWARD.stormBrass; },
-    weir() { boon('keystone'); S.run.stone += C.REWARD.weirStone; },
-    isle(k) { S.story.pick.isle = k; boon(k === 'leave' ? 'islemusic' : 'gram'); },
-    names() { boon('ledger'); S.brass += C.REWARD.namesBrass; },
-    ferryman() { boon('lamp940'); S.brass += C.REWARD.finale2Brass; },
-    /* Chapter Three */
-    powder() { boon('hester'); },
-    dust() { boon('screens'); S.brass += C.REWARD.dustBrass; },
-    lodge(k) { S.story.pick.lodge = k; boon(k === 'tools' ? 'tools' : 'plans'); },
-    tons() { S.run.stone += C.REWARD.tonsStone; S.brass += C.REWARD.tonsBrass; },
-    crane(k) { S.story.pick.crane = k; boon(k === 'lamp' ? 'signal' : 'bread'); },
-    shaft() { boon('hum'); S.run.stone += C.REWARD.shaftStone; },
-    shift() { boon('downtools'); S.brass += C.REWARD.shiftBrass; },
-    cairn() { boon('corwin'); boon('hook3'); S.brass += C.REWARD.finale3Brass; },
-    /* Chapter Four */
-    lunches() { boon('jun'); },
-    flashes() { S.brass += C.REWARD.flashesBrass; },
-    answer(k) { S.story.pick.lens = k === 'wall' ? 'wall' : 'gate'; boon(k === 'wall' ? 'lenswall' : 'lensgate'); boon('kit'); boon('glass'); S.brass += C.REWARD.finale4Brass; },
+  /* what a finished step leaves behind: CFG.STORY.PAYS, and two extras. k is the choice made in the scene, if it had one;
+     a scene that was skipped makes the choice in SKIPPED */
+  const EXTRA = {
+    farm(k) { if (k === 'stone') S.run.stone += C.REWARD.stone; },
+    lock() { const sh = S.day.shed; if (sh.punt) S.day.supplies += C.REWARD.puntSupplies; else sh.punt = 1; },
   };
-  function finish(st, k) { if (cur() !== st) return; if (AFTER[st.id]) AFTER[st.id](k); const sy = S.story; sy.step++; sy.tries = 0; sy.done = sy.step >= STEPS.length ? 1 : 0; delete sy.won[st.id];
-    const nx = cur(); sy.at = nx ? nx.id : ''; sy.gate = nx && nx.gap ? wins() + nx.gap : 0; queued = false; newT = 10; goalKey = ''; Store.save(); UI.refresh(); }
+  const SKIPPED = { farm: 'home', silo: 'grain', barge: 'oil', isle: 'take', lodge: 'plans', crane: 'bread', answer: 'gate' };
+  function pay(st, k) { const P = C.PAYS[st.id]; if (!P) return k; if (P.pick) { S.story.pick[st.id === 'answer' ? 'lens' : st.id] = k; if (!P.pick[k]) k = SKIPPED[st.id]; if (st.id === 'answer') S.story.pick.lens = k; boon(P.pick[k]); }
+    for (const id of [].concat(P.boon || [])) boon(id); S.brass += P.brass || 0; S.run.stone += P.stone || 0; if (EXTRA[st.id]) EXTRA[st.id](k); return k; }
+  function finish(st, k) { if (cur() !== st) return; k = pay(st, k); const sy = S.story; sy.step++; sy.tries = 0; sy.done = sy.step >= STEPS.length ? 1 : 0; delete sy.won[st.id];
+    const nx = cur(); sy.at = nx ? nx.id : ''; sy.gate = nx && nx.gap ? wins() + nx.gap : 0; queued = false; newT = 10; goalKey = ''; GOALS.finished(st, k); Store.save(); UI.refresh(); }
   /* play a scene; returns what the script returned */
   let stepping = false;
   async function show(id, o) { let out; busy = true; await THEATER.play(async T => { out = await SCENES[id](T, o || {}); }); busy = false; return out; }
@@ -9180,7 +9185,7 @@ const CH = (() => {
 
   /* ---------------- each frame: is it time for the next step? ---------------- */
   function frame(dt) {
-    if (newT > 0) newT -= dt; goal();
+    if (newT > 0) newT -= dt; goal(); GOALS.tick(dt);
     const st = cur(); if (!st || busy || stepping || THEATER.on || STORY.busy || !open(st)) return;
     const N = G.night, D = G.day, dusk = !D && N && N.mode === 'main' && N.phase === 'dusk' && !G.paused;
     const here = (G.idleT || 0) < CFG.AWAY_SECS;   /* nobody is watching: the story waits, the Nights go on */
@@ -9196,34 +9201,34 @@ const CH = (() => {
   /* ---------------- the goal strip under the HUD ---------------- */
   function goalInfo() {
     const N = G.night, sv = N && N.mode === 'story' && N.spec.story; if (sv && (N.phase === 'night' || N.phase === 'dusk')) return { t: '', d: sv.txt || 'Hold the wall.', k: sv.k, bad: sv.bad, now: 0 };   /* the HUD title already names the Night */
-    if (S.tut < 13 || S.bestNight < STEPS[0].night) return null; const st = cur();
-    if (!st) return Road.queued ? { t: 'Chapter Five', d: 'The tram goes at the next Dusk.', now: 0 } : { t: 'Chapter Five', d: Road.done() ? 'The Long Way Over' : 'Tap to ride out: ' + Road.lvl(Road.far()).name, now: !Road.done() };
-    if (reached(st) && waitN(st)) return { t: 'The story', d: 'Goes on after ' + nights(waitN(st)) + '.', now: 0 };
-    if (!open(st)) return { t: st.kind === 'boss' ? st.name : 'Next: ' + nightName(st.night), d: st.kind === 'boss' ? st.goal : 'The story goes on at ' + nightName(st.night) + '.', now: 0 };
-    let d = st.goal; if (st.kind === 'stop' && S.set.skipDays) d = 'Days are skipped. Tap to turn them on.'; else if (st.kind === 'night' && S.story.won[st.id]) d = 'Won. Wait for Dusk.'; else if (queued && tappy(st)) d = 'It starts at the next Dusk.'; else if (st.kind === 'night' && S.story.tries) d = 'Tap here to try the story Night again.'; else if (st.kind === 'boss' && S.tones[st.tone]) d = 'The Choir fell. Wait for Dusk.';
-    return { t: st.name, d, now: newT > 0 || (tappy(st) && !queued) };
+    return S.tut < 13 || S.bestNight < STEPS[0].night ? null : GOALS.strip();
+  }
+  /* an open step in words. t: what to do. On the board (`full`) also why, and its button */
+  function say(st, full) {
+    const Q = ACT.quiet() && !G.day, go = l => `<button data-a="ch:night" class="go">${l}</button>`, w = S.story.won[st.id];
+    if (st.kind === 'stop') { const p = Day.stop(st.stop), wet = Day.info(p).water; if (S.set.skipDays) return { t: full ? st.goal : 'Days are skipped. Tap to turn them on.', d: 'Skip Days is on, so the tram never leaves.', btn: '<button data-a="ch:days" class="go">Turn Days on</button>', now: newT > 0 };
+      return { t: st.goal, d: wet ? 'High water today. Try again tomorrow.' : G.day ? 'Pick the place with the star.' : 'The tram leaves after this Night.', now: newT > 0 }; }
+    if (st.kind === 'boss') return S.tones[st.tone] ? { t: 'The Choir fell. Wait for Dusk.', d: 'A scene plays there.' } : { t: st.goal, d: CFG.CHOIRS[st.boss].counter, now: newT > 0 };
+    if (st.kind === 'night') return w ? { t: 'Won. Wait for Dusk.', d: 'A scene plays there.' } : queued ? { t: 'The story Night starts at Dusk.', d: st.name } : { t: full ? 'Win the story Night: ' + st.name : tappy(st) ? (S.story.tries ? 'Tap to try again: ' : 'Tap to play: ') + st.name : 'At Dusk: ' + st.name, d: 'Nothing is lost if it fails.', btn: inStory() ? '' : go(Q ? 'Play it now' : 'Play at next Dusk'), now: newT > 0 || tappy(st) };
+    return st.tap ? queued ? { t: 'The story goes on at Dusk.', d: st.name } : { t: full ? 'Go on with the story' : 'Tap to go on with the story.', d: st.name, btn: go('At next Dusk'), now: 1 } : { t: st.goal, d: 'The story goes on there.', now: newT > 0 };
   }
   /* does this step start from a tap on the strip? A scene or first try from Chapter Four on; any story Night that was lost */
-  const inStory = () => !!G.night && G.night.mode === 'story';   /* while the story Night itself is on, the strip only reads */
+  const inStory = () => !!G.night && G.night.mode === 'story' && !G.night.result;   /* while the story Night itself is on, the strip only reads */
   const tappy = st => !!st && !inStory() && open(st) && !S.story.won[st.id] && (st.kind === 'night' ? !!(st.tap || S.story.tries) : st.kind === 'scene' && !!st.tap);
   function go(st) { UI.closeModal(); if (st.kind === 'night' && ACT.quiet() && !G.day) { startNight(st); return true; } queued = true; goalKey = ''; UI.toast(st.kind === 'night' ? 'The story Night starts at the next Dusk.' : 'The story goes on at the next Dusk.'); return true; }
   function goal() {
-    const g = UI.el.goal; if (!g) return; const i = THEATER.on || (G.day && G.day.road) ? null : goalInfo(), key = i ? i.t + '|' + i.d + '|' + (i.k === undefined ? '' : Math.round(i.k * 35)) + (i.bad ? 'b' : '') + (i.now ? 'n' : '') : '';
-    if (key === goalKey) return; goalKey = key; if (!i) { g.style.display = 'none'; return; }
-    g.style.display = 'inline-flex'; g.className = (i.now ? 'new ' : '') + (i.bad ? 'bad' : ''); g.innerHTML = `<b>&#9733;${i.t ? ' ' + i.t : ''}</b>` + (i.k === undefined ? '' : `<i><u style="width:${Math.round(clamp(i.k, 0, 1) * 100)}%"></u></i>`) + `<span>${i.d}</span>`;
+    const g = UI.el.goal; if (!g) return; const i = THEATER.on || (G.day && G.day.road) ? null : goalInfo(), key = i ? (i.L || '') + i.t + '|' + (i.d || i.c || '') + '|' + (i.k === undefined ? '' : Math.round(i.k * 35)) + (i.bad ? 'b' : '') + (i.now ? 'n' : '') : '';
+    if (key === goalKey) return; goalKey = key; document.getElementById('app').classList.toggle('goal', !!i); if (!i) { g.style.display = 'none'; return; }
+    g.style.display = 'inline-flex'; g.className = (i.now ? 'new ' : '') + (i.bad ? 'bad' : ''); const bar = i.k === undefined ? '' : `<i><u style="width:${Math.round(clamp(i.k, 0, 1) * 100)}%"></u></i>`;
+    g.innerHTML = i.L ? `<em>${i.L}</em><b>${i.t}</b>${bar}` + (i.c ? `<span>${i.c}</span>` : '') : `<b>&#9733;${i.t ? ' ' + i.t : ''}</b>${bar}<span>${i.d}</span>`;
   }
 
   /* ---------------- the Journal ---------------- */
   function journal() {
-    const st = cur(), N = G.night, ch = st ? chOf(st) : C.CHAPTERS[C.CHAPTERS.length - 1]; let h = `<h3>Chapter ${ch.n}: ${ch.name}</h3>`;
-    if (st && open(st)) { h += `<div class="sub" style="margin-bottom:6px"><b>Now: ${st.name}.</b> ${st.goal}</div>`;
-      if (st.kind === 'stop' && S.set.skipDays) h += `<div class="set"><span class="muted">Skip Days is on, so the tram never leaves.</span><button data-a="ch:days" class="go">Turn Days on</button></div>`;
-      if (st.kind === 'scene' && st.tap) h += `<div class="set"><span class="muted">${queued ? 'It plays at the next Dusk.' : 'It plays at a Dusk, when you say so.'}</span><button data-a="ch:night" class="go">${queued ? 'Queued' : 'Go on'}</button></div>`;
-      if (st.kind === 'night' && !S.story.won[st.id]) h += `<div class="set"><span class="muted">${ACT.quiet() && !G.day ? 'The wall is quiet. Ready when you are.' : queued ? 'It will start at the next Dusk.' : 'It starts at a Dusk.'}</span><button data-a="ch:night" class="go">${ACT.quiet() && !G.day ? 'Play it now' : queued ? 'Queued' : 'Play at next Dusk'}</button></div>`; }
-    else if (st) h += `<div class="sub" style="margin-bottom:6px">${st.kind === 'boss' ? st.goal : reached(st) ? 'The story goes on after ' + nights(waitN(st)) + ' on the wall.' : 'The story goes on when you reach ' + nightName(st.night) + '.'}</div>`;
-    else h += `<div class="sub" style="margin-bottom:6px"><b>Now: Chapter Five, The Long Way Over.</b> A road of 25 levels, on its own map.</div><div class="set"><span class="muted">${Road.stars()} stars so far.</span>${G.day ? '' : `<button data-a="rd:open" class="go">Ride out</button>`}</div>`;
-    for (let c = ch.n; c >= 1; c--) { if (c !== ch.n) h += `<h3 style="font-size:13px;margin-top:8px">Chapter ${c}: ${C.CHAPTERS[c - 1].name} &#10003;</h3>`;
-    h += '<div style="margin:6px 0 8px">'; STEPS.forEach((s, i) => { if ((s.ch || 1) !== c) return; const done = i < S.story.step, now = s === st; h += `<div class="jstep ${done ? '' : now ? 'now' : 'todo'}"><i>${done ? '&#10003;' : now ? '&#9733;' : '&#183;'}</i><span>${done || now ? s.name : '? ? ?'}</span>${done ? `<button data-a="ch:re:${s.id}" style="min-height:0;padding:2px 7px;font-size:11px">Watch</button>` : ''}</div>`; }); h += '</div>'; }
+    const st = cur(), ch = st ? chOf(st) : null, last = ch ? ch.n : C.CHAPTERS.length; let h = GOALS.board();
+    if (S.story.step) h += '<h3 class="gold">The story so far</h3>';
+    for (let c = last; c >= 1; c--) { const L = STEPS.filter(s => (s.ch || 1) === c), D = L.filter(s => STEPS.indexOf(s) < S.story.step); if (!D.length) continue; if (!ch || c !== ch.n) h += `<h3 style="font-size:13px;margin-top:8px">Chapter ${c}: ${C.CHAPTERS[c - 1].name} &#10003;</h3>`;
+      h += '<div style="margin:6px 0 8px">' + D.map(s => `<div class="jstep"><i>&#10003;</i><span>${s.name}</span><button data-a="ch:re:${s.id}" style="min-height:0;padding:2px 7px;font-size:11px">Watch</button></div>`).join('') + '</div>'; }
     const bs = Object.keys(S.story.boons); if (bs.length) { h += '<h3 style="font-size:13px">Who came home</h3>'; for (const id of bs) { const b = C.BOONS[id]; h += `<div class="folk">${b.who ? `<img src="${UI.url('port_' + b.who + '0')}" alt="">` : ''}<div><b>${b.name}</b><span>${b.d}</span></div></div>`; } }
     if (S.story.step > STEPS.findIndex(s => s.id === 'cairn')) { const ps = Object.keys(C.PICKS).filter(picked); if (ps.length) { h += '<h3 style="font-size:13px;margin-top:8px">What you chose</h3><div class="sub muted" style="margin-bottom:4px">They remember.</div>'; for (const id of ps) h += `<div class="jstep"><i>&#9670;</i><span><b>${C.PICKS[id].name}.</b> ${C.PICKS[id].opts[picked(id)][1]}</span></div>`; } }
     const ls = Object.keys(C.LETTERS).filter(id => S.story.letters[id]); if (ls.length) { h += '<h3 style="font-size:13px;margin-top:8px">Letters and papers</h3>'; for (const id of ls) { const L = C.LETTERS[id]; h += `<div class="jletter"><small>${L.head}</small>${L.lines.map(x => `<p>${x}</p>`).join('')}<p class="sig">${L.sig}</p></div>`; } }
@@ -9249,9 +9254,127 @@ const CH = (() => {
   const fr = Day.finishRun; Day.finishRun = function () { const r = G.day && G.day.run, st = cur(), hit = r && r.over === 'win' && st && st.kind === 'stop' && open(st) && r.st.id === st.stop; fr.call(this); if (hit) { stopWon = st.id; G.day.res.story = st.name; UI.refresh(); } };
   const nx = Day.next; Day.next = function () { if (stopWon && G.day && G.day.phase === 'result') return; return nx.call(this); };
 
-  return { frame, act, journal, cur, open, storyStop, cardBtn, cardKey, startNight, show, finish, picked, get busy() { return busy; },
+  return { frame, act, journal, cur, open, reached, waits: waitN, say, storyStop, cardBtn, cardKey, startNight, show, finish, picked, get busy() { return busy; },
     /* for tests and the debug panel: jump the story to a step */
     jump(i) { const sy = S.story; sy.step = clamp(i, 0, STEPS.length); sy.done = sy.step >= STEPS.length ? 1 : 0; sy.tries = 0; sy.gate = 0; sy.won = {}; sy.at = cur() ? cur().id : ''; queued = false; goalKey = ''; } };
+})();
+
+/* =====================================================================
+   7d. GOALS — what to chase now. The story's own needs (48-chapter.js,
+   CFG.STORY.STEPS) counted and shown: the strip under the HUD, the top
+   of the Journal, the card when one is done, a lamp on the tower for
+   each finished chapter. Shows only: nothing here opens, closes or
+   pays anything, and nothing of it is saved.
+   Texts and prizes: CFG.STORY.GOALS, PAYS and CHAPTERS.
+   ===================================================================== */
+const GOALS = (() => {
+  const C = CFG.STORY, STEPS = C.STEPS, K = C.GOALS, PER = CFG.NIGHTS_PER_AREA;
+  const chN = s => s.ch || 1, inCh = n => STEPS.filter(s => chN(s) === n), idx = s => STEPS.indexOf(s), done = s => idx(s) < S.story.step;
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  /* a Night by the name the HUD gives it: "Night 40", or "Millrace Night 1" when it lies in another area */
+  const nightName = n => { const I = nightInfo(n), H = nightInfo(S.run.night); return (I.ai === H.ai ? '' : K.areas[I.ai] + ' ') + 'Night ' + I.an; };
+
+  /* ---------------- the nearest thing down the road ---------------- */
+  /* every Night that brings something: a Titan, a new part of the game, the next piece of story. Fixed, so made once */
+  const MARKS = (() => { const m = {}, put = (n, k) => { (m[n] = m[n] || []).push(k); };
+    for (let n = CFG.TITAN_EVERY; n <= maxNight(); n += CFG.TITAN_EVERY) if (n % PER) put(n, 'titan'); for (const k in K.opens) put(CFG.UNLOCK[k], k); return m; })();
+  function near(st) {
+    const best = S.bestNight, end = st.night, N = G.night;
+    const run = S.run.night, T = CFG.TITAN_EVERY, tn = Math.ceil(run / T) * T, part = N && N.mode === 'main' && N.n === run && N.phase !== 'dusk' ? Math.min(0.9, (N.wave + 1) / (N.waves + 1)) : 0;   /* the waves of tonight count too, so the bar moves while you play */
+    const tt = tn % PER ? tn : tn + T, t0 = tt > T && !((tt - T) % PER) ? tt - 2 * T : tt - T, choir = st.kind === 'boss' && best >= st.night && run <= st.night;   /* no Titan on an area's last Night: the way then runs on to the next one, from the Titan before */
+    if (run < best && tt < best && !(choir && st.night < tt)) return { n: tt, what: 'titan', titan: 1, tonight: tt === run ? 1 : 0, k: (run + part - t0) / (tt - t0), to: tt - run, behind: best };
+    if (run < best && choir) return { n: st.night, what: 'story', k: (run + part - tn + T) / T, to: st.night - run };   /* thrown back from a Choir: the way up to it again */
+    if (S.run.night < best) { const from = Math.max(1, S.run.night); return { back: 1, n: best, k: (from - 1) / Math.max(1, best - 1), to: best - from }; }   /* after a Recast: first back to where the road was new */
+    if (MARKS[best] && MARKS[best].includes('titan') && best < end) return { n: best, what: 'titan', titan: 1, to: 0, tonight: 1 };
+    let n = best + 1; while (n < end && !MARKS[n]) n++;
+    let from = best; while (from > 1 && !MARKS[from] && !STEPS.some(s => s.night === from)) from--;
+    return { n, what: n === end ? 'story' : MARKS[n].find(k => k !== 'titan') || 'titan', titan: !!MARKS[n] && MARKS[n].includes('titan'), k: (best + part - from) / Math.max(1, n - from), to: n - best };
+  }
+  const upTo = st => CH.open(st) && !(st.kind === 'boss' && !S.tones[st.tone] && S.run.night < st.night);   /* an open step can be played now; a Choir only on its own Night */
+  const short = (q, st) => q.what === 'story' ? (st.kind === 'boss' ? CFG.CHOIRS[st.boss].name : 'the story') : q.what === 'titan' ? 'a Titan' : K.opens[q.what][0];
+  const toGo = n => n + ' to go';
+
+  /* ---------------- what one step pays ---------------- */
+  /* before it is done only the effect is told: many prizes are people, and who comes home is the story's to tell */
+  function prize(st, told) {
+    const P = C.PAYS[st.id]; if (!P) return ''; const ic = UI.ic; let h = '';
+    for (const id of [].concat(P.boon || [], told && P.pick && told !== true ? told : [])) { const b = C.BOONS[id]; if (!told && st.end && id === C.CHAPTERS[chN(st) - 1].tone) continue;   /* the note itself stands in the chapter's prize */
+      h += told ? `<span>${b.who ? `<img src="${UI.url('port_' + b.who + '0')}" alt="">` : ''}<em>${b.name}<br>${b.d}</em></span>` : `<span>${b.d}</span>`; }
+    if (P.brass) h += `<span>${ic('ic_brass')}${P.brass}</span>`; if (P.stone) h += `<span>${ic('ic_stone')}${P.stone}</span>`;
+    if (P.pick && !told) h += `<span>${h ? 'And one more. You choose.' : 'You choose the prize.'}</span>`;
+    return h;
+  }
+
+  /* what a Titan leaves: Stone every time, Brass the first time (Flow.bossKilled and Flow.nightResult pay by the same sums) */
+  const titanPay = n => `<span>${UI.ic('ic_stone')}${Flow.titanStone()}</span>` + (n > S.cleared ? `<span>${UI.ic('ic_brass')}${Math.round(Flow.titanBrass * G.st.brass)}</span>` : '');
+  const pays = h => h ? `<div class="gpay"><small>PAYS</small>${h}</div>` : '';
+
+  /* ---------------- the needs of a chapter: [text, have, of, small print] ---------------- */
+  function needs(n) {
+    if (n > C.CHAPTERS.length) return CFG.ROAD.DISTRICTS.filter(d => d.from <= CFG.ROAD.built).map(d => { let w = 0, s = 0; const to = Math.min(d.to, CFG.ROAD.built), B = CFG.ROAD.BOON[d.to]; for (let i = d.from; i <= to; i++) if (Road.won(i)) { w++; s += Road.starN(Road.lvl(i).id); } const of = to - d.from + 1; return [d.name, w, of, s + ' of ' + of * 3 + ' stars' + (B ? '. Pays ' + C.BOONS[B].d : '')]; });
+    const L = inCh(n), rows = [], count = (kind, text, extra) => { const q = L.filter(s => s.kind === kind); if (q.length) rows.push([text(q.length), q.filter(done).length, q.length, extra ? extra(q) : '']); };
+    count('stop', () => 'Win by day at the story places', q => { let s = 0; for (const x of q) s += (S.day.stops[x.stop] || {}).stars || 0; return s + ' of ' + q.length * 3 + ' stars'; });
+    if (!L.some(s => s.kind === 'stop')) count('scene', () => 'Follow the light');
+    count('night', k => k === 1 ? 'Win the story Night' : 'Win the story Nights');
+    const b = L.find(s => s.kind === 'boss'); if (b) rows.push([CH.cur() === b || done(b) ? 'Bring down ' + CFG.CHOIRS[b.boss].name.replace(/^The /, 'the ') : 'Win ' + nightName(b.night), done(b) || S.tones[b.tone] ? 1 : 0, 1, '']);
+    return rows;
+  }
+  const chNow = () => { const st = CH.cur(); return st ? chN(st) : C.CHAPTERS.length + 1; };
+  const lamps = rows => rows.map(r => UI.ic(r[1] >= r[2] ? 'ic_lamp1' : 'ic_lamp0')).join('');
+
+  /* ---------------- the strip: { t: what, k: bar, c: how far, now: it waits for a tap } ---------------- */
+  function strip() {
+    const st = CH.cur(), L = lamps(needs(chNow()));
+    if (!st) return Road.done() ? { L, t: 'More road is being built.' } : Road.queued ? { L, t: 'The tram goes at the next Dusk.' } : { L, t: 'Tap to ride out: ' + Road.lvl(Road.far()).name, now: 1 };
+    const w = CH.waits(st); if (CH.reached(st) && w) return { L, t: 'Win ' + plural(w, 'more Night') + '.', k: 1 - w / st.gap, c: '' };
+    if (upTo(st)) { const x = CH.say(st); return { L, t: x.t.replace(/ on [\w ]*Night \d+/, ''), now: x.now }; }
+    const q = near(st); if (q.tonight) return { L, t: 'Tonight: a Titan. Hold the wall.' };
+    return { L, t: q.back ? 'Back to ' + nightName(q.n) : nightName(q.n) + ': ' + short(q, st), k: q.k, c: toGo(q.to) };
+  }
+
+  /* ---------------- the board: the top of the Journal ---------------- */
+  const bar = (k, c) => `<div class="gbar"><i><u style="width:${Math.round(clamp(k, 0, 1) * 100)}%"></u></i>${c ? `<span>${c}</span>` : ''}</div>`;
+  const box = (t, d, more) => `<div class="gnow"><small>DO THIS NOW</small><b>${t}</b>${d ? `<p>${d}</p>` : ''}${more || ''}</div>`;
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const starsLeft = () => { for (let i = 1; i <= CFG.ROAD.built; i++) if (Road.starN(Road.lvl(i).id) < 3) return true; return false; };
+  function now() {
+    const st = CH.cur(), ride = G.day ? '' : '<button data-a="rd:open" class="go">Ride out</button>';
+    if (!st) return Road.done() ? box('You are at the end of the line.', 'More road is being built.' + (starsLeft() ? ' Go back for stars.' : ''), ride) : box('Win level ' + Road.far() + ': ' + Road.lvl(Road.far()).name, 'The tram waits at the gate.', pays(`<span>${UI.ic('ic_brass')}${Road.firstBrass(Road.lvl(Road.far())) + CFG.ROAD.REWARD.star}</span>` + (CFG.ROAD.BOON[Road.far()] ? `<span>${C.BOONS[CFG.ROAD.BOON[Road.far()]].d}</span>` : '')) + ride);
+    const P = pays(prize(st));
+    const w = CH.waits(st); if (CH.reached(st) && w) return box('Win ' + plural(w, 'more Night'), 'Then the story goes on.', bar(1 - w / st.gap));
+    if (upTo(st)) { const x = CH.say(st, 1); return box(x.t, x.d, P + (x.btn || '')); }
+    const q = near(st), then = q.what === 'story' ? '' : `<p class="then">${q.behind ? 'Your furthest so far: ' + nightName(q.behind) : 'The story goes on at ' + nightName(st.night)}.</p>`, T = q.titan ? pays(titanPay(q.n)) : '';
+    if (q.back) return box('Back to ' + nightName(q.n), 'Your furthest Night so far.', bar(q.k, toGo(q.to)) + then);
+    if (q.tonight) return box('Hold off the Titan', 'It comes with the last wave tonight.', T + then);
+    const d = q.what === 'story' ? (st.kind === 'boss' ? CFG.CHOIRS[st.boss].name + ' comes that Night.' : 'The story goes on there.') : q.what === 'titan' ? 'A Titan comes that Night.' : K.opens[q.what][1] + (q.titan ? '</p><p>A Titan comes that Night.' : '');
+    return box('Reach ' + nightName(q.n), cap(d), bar(q.k, toGo(q.to)) + (q.what === 'story' ? P : T) + then);
+  }
+  function board() {
+    const n = chNow(), ch = C.CHAPTERS[n - 1], rows = needs(n), end = STEPS.find(s => s.end && chN(s) === n);
+    let h = `<h3>Chapter ${n}: ${ch ? ch.name : C.NEXT}</h3><div class="sub gaim">${ch ? ch.aim : K.road}</div>` + now();
+    h += '<div class="gneed"><small>THIS CHAPTER NEEDS</small>' + rows.map(r => { const ok = r[1] >= r[2]; return `<div class="${ok ? 'ok' : ''}">${UI.ic(ok ? 'ic_lamp1' : 'ic_lamp0', 'glamp')}<span>${r[0]}${r[3] ? `<em>${r[3]}</em>` : ''}</span>${r[2] > 1 ? `<i><u style="width:${Math.round(r[1] / r[2] * 100)}%"></u></i>` : '<i class="none"></i>'}<b>${ok ? 'Done' : r[1] + ' of ' + r[2]}</b></div>`; }).join('') + '</div>';
+    if (end) { const T = CFG.TONES[ch.tone]; h += `<div class="gprize"><small>THE CHAPTER'S PRIZE</small>${UI.ic('ic_n_' + ch.tone, 'gnote')}<span><b>${T.name}</b>, a lost note of Old Mercy<br>${T.later ? C.BOONS[ch.tone].d : T.d}</span>${CH.cur() === end && CH.reached(end) ? '' : `${UI.ic('ic_brass')}<b>${C.PAYS[end.id].brass}</b>`}</div>`; }   /* the last step's own box already names the Brass */
+    else if (!ch && CFG.ROAD.built < CFG.ROAD.LEVELS.length) h += `<div class="sub muted">Levels ${CFG.ROAD.built + 1} to ${CFG.ROAD.LEVELS.length} are still being built.</div>`;
+    return h;
+  }
+
+  /* ---------------- one is done: a lamp catches light ---------------- */
+  const queue = []; let el = null, left = 0, card = null;
+  function finished(st, k) { const P = C.PAYS[st.id] || {}, kind = { stop: 0, night: 1 }[st.kind], rows = needs(chN(st)), row = kind === undefined ? null : rows[kind];
+    if (st.end) { queue.push({ h: 'CHAPTER ' + chN(st) + ' DONE', t: CFG.TONES[C.CHAPTERS[chN(st) - 1].tone].name + ' is home.', d: 'Its lamp burns on the tower.', p: prize(st, k ? P.pick && P.pick[k] || true : true) }); return; }
+    if (st.kind === 'scene' && !P.boon && !P.brass) return;   /* a scene the player only watched is no feat */
+    queue.push({ t: st.name, d: row && row[2] > 1 ? row[1] + ' of ' + row[2] + (st.kind === 'stop' ? ' places' : ' story Nights') : '', p: prize(st, k && P.pick && P.pick[k] || true) }); }
+  function tick(dt) {
+    if (!el && !(el = document.getElementById('gdone'))) return;
+    const away = G.day || !G.night || THEATER.on || STORY.busy || CH.busy || UI.el.modal.style.display === 'flex';
+    if (left > 0) { left -= dt; if (away && left > 2) queue.unshift(card); if (away || left <= 0) { left = 0; el.className = ''; } return; }   /* something opened over a card not yet read: it comes again after */
+    if (!queue.length || away) return;
+    const q = card = queue.shift(); el.innerHTML = `<div class="gl">${UI.ic('ic_lamp0')}${UI.ic('ic_lamp1')}</div><div class="gt"><small>${q.h || 'DONE'}</small><b>${q.t}</b>${q.d ? `<span>${q.d}</span>` : ''}</div>${q.p ? `<div class="gpay">${q.p}</div>` : ''}`;
+    el.className = q.h ? 'on end' : 'on'; left = q.h ? K.showEnd : K.show; setTimeout(() => { SND.note(784, 0.12, 0.9); }, 350); setTimeout(() => { SND.note(1047, 0.12, 1.4); }, 520);
+  }
+  /* finished chapters, for the lamps on the tower */
+  const chapters = () => { let n = 0; for (const s of STEPS) if (s.end && done(s)) n++; return n; };
+  return { strip, board, finished, tick, chapters, needs, near, nightName };
 })();
 
 /* =====================================================================
@@ -9570,12 +9693,14 @@ const Road = {
   noteFade(R, dt) { for (let i = R.notes.length - 1; i >= 0; i--) if ((R.notes[i].t -= dt * 3) <= 0 || R.notes[i].t0 > 0) R.notes.splice(i, 1); },
   count(r, q) { const R = r.road; switch (q.k) { case 'tram': return r.tramHp / r.tramMax; case 'lost': return r.lost; case 'fast': return Math.round(r.t); case 'quiet': return R.loud ? 0 : 1; case 'kinds': return Object.keys(r.used).length; default: return R[q.k] || 0; } },
   met(r, q) { const v = this.count(r, q); return q.k === 'lost' || q.k === 'fast' || q.k === 'kinds' || q.k === 'rings' || q.k === 'embers' ? v <= q.n : v >= q.n; },
+  /* the Brass a first win brings, without its stars */
+  firstBrass(L) { const W = this.C.REWARD; return W.brass + Math.round(L.n * 0.6) + (L.end ? W.bossBrass : 0); },
   finish() {
     const D = G.day, r = D.run, R = r.road, L = R.L, K = this.C, rc = this.rec(L.id), win = r.over === 'win', first = win && !rc.wins, before = rc.s;
     let now = 0; if (win) { now = 1; for (let i = 1; i < 3; i++) if (this.met(r, L.stars[i])) now |= 1 << i; } rc.s |= now; const fresh = rc.s & ~before, stars3 = rc.s === 7 && before !== 7;
     if (win) { rc.wins++; rc.lost = 0; rc.best = rc.best ? Math.min(rc.best, Math.round(r.t)) : Math.round(r.t); } else if (r.over === 'wreck') rc.lost++;
     const h = Day.emptyHaul(), W = K.REWARD; let nf = 0; for (let i = 0; i < 3; i++) if (fresh >> i & 1) nf++;
-    if (win) { const g = 1 + L.n * 0.2, a = first ? 1 : W.again; h.sup = Math.round(W.sup * g * a) + r.bonus; h.brass = (first ? W.brass + Math.round(L.n * 0.6) : 0) + nf * W.star + (first && L.end ? W.bossBrass : 0); h.woken = Math.round(CFG.DAY.woken(S.bestNight, W.wok) * a * G.st.woken) + R.woke; }
+    if (win) { const g = 1 + L.n * 0.2, a = first ? 1 : W.again; h.sup = Math.round(W.sup * g * a) + r.bonus; h.brass = (first ? this.firstBrass(L) : 0) + nf * W.star; h.woken = Math.round(CFG.DAY.woken(S.bestNight, W.wok) * a * G.st.woken) + R.woke; }
     else h.woken = R.home;
     Day.bank(h, 1);
     const ups = [], C = CFG.DAY; for (const id in r.used) { const c = S.day.crew[id] || (S.day.crew[id] = { lv: 1, xp: 0 }); c.xp += (win ? C.xpRun * 1.5 : C.xpRun * 0.75) + (r.xp[id] || 0); while (c.lv < C.crewMax && c.xp >= C.xp(c.lv)) { c.xp -= C.xp(c.lv); c.lv++; ups.push(id); } }
@@ -9911,6 +10036,8 @@ const SCN = (() => {
     if (ART.cityChimneys && rnd() < dt * 3) { const c = pickOf(ART.cityChimneys); if (c[0] < 112) part(R.AN.smoke[0], 0, 0, 0, 0, 0, 0, 2.2, { ws: 1, x: CITY.ox + c[0], y: CITY.oy + c[1], vx: 3 + rnd() * 2, vy: 7, anim: R.AN.smoke, bias: 0.0176, r: 0.8, gg: 0.8, b: 0.9 }); }
     tramX += dt * 9; if (tramX > 260) tramX = -120 - rnd() * 200; if (tramX > -20 && tramX < 100) WS(F.tram, CITY.ox + 8 + tramX, CITY.oy + 200 - 138 + Math.round((tramX + 8) * 18 / 188) + 1, 0.0177);
     WS(F.tower, BELL.ox, 0, 0.0173); WS(F.towercap, BELL.ox, 212, 0.0171);
+    if (S.story.step > 0) { const done = GOALS.chapters(); WS(F.chrail, BELL.ox + 31, 168, 0.01725);   /* one lamp for each chapter that is done; the other hooks wait */
+      for (let i = 0; i < done; i++) { const x = BELL.ox + 40 + i * 7; WS(F.chlamp, x, 162, 0.0172); glow(F.halo, R.WA[0], 0, R.WA[2], x, 165, 0.42 + Math.sin(view.time * 5 + i * 2.3) * 0.02, 1, 0.78, 0.42, 0.12 + 0.4 * nightK, 0); } }
     const res = N ? N.resonance : 0, swing = N && (N.phase === 'night' || N.phase === 'boss') ? Math.sin(N.bellT * TAU / CFG.BELL.period) * 0.3 : Math.sin(view.time * 1.1) * 0.06;
     const tones = Object.keys(S.tones).length, st = STORY.bellStage !== undefined && STORY.bellStage !== null ? STORY.bellStage : Math.min(3, tones), skin = [[1, 1, 1], [0.62, 1, 0.86], [1.05, 0.8, 0.82], [0.86, 0.92, 1.12]][S.modes.skin || 0];
     WS(F.yoke, BELL.ox, BELL.oy + 1, 0.017); WS(F['bell' + st], BELL.ox, BELL.oy, 0.0168, swing + bellKick * 0.25 * Math.sin(view.time * 40), 1, 1, skin[0], skin[1], skin[2], bellKick * 0.5, 0.25 + res * 0.4);
@@ -11763,7 +11890,7 @@ UI = (() => {
   }
   /* ---------------- modal, toasts, speech ---------------- */
   let modalYes = null;
-  function openModal(html) { el.modal.firstElementChild.innerHTML = html; el.modal.style.display = 'flex'; }
+  function openModal(html) { const b = el.modal.firstElementChild, fresh = el.modal.style.display !== 'flex'; b.innerHTML = html; el.modal.style.display = 'flex'; if (fresh) b.scrollTop = 0; }   /* opens at its top; one that is only redrawn stays where it was */
   function closeModal() { el.modal.style.display = 'none'; modalYes = null; }
   let cloudSave = null;
   function confirmBox(title, body, yes, fn) { modalYes = fn; openModal(`<h3>${title}</h3><div class="sub" style="font-weight:400;margin-bottom:10px">${body}</div><div class="set">${btn('close', 'Not yet')}${btn('yes', yes, true, 'go')}</div>`); }
@@ -12701,7 +12828,12 @@ const THEATER = (() => {
   function tween(obj, key, to, secs, how) { if (skip || secs <= 0) { obj[key] = to; return Promise.resolve(); } return new Promise(res => tweens.push({ obj, key, from: obj[key], to, t: 0, d: secs, how, res })); }
   let watcher = false;      // the last job in this scene was finished for a player who only watches: the next one starts sooner
   let hands = 0;      // taps made while a job was still moving (T.work): kept, so quick fingers are never ignored
-  function tap() { SND.unlock(); if (tapRes) tapRes(); else if (hands) hands = Math.min(3, hands + 1); }
+  /* fingers still busy when a job is done must not eat the next line: it waits until they rest (rest, restGap, restMax) */
+  let rest = null;
+  function tap() { SND.unlock(); if (rest && rest.to) { if (t < rest.to) { rest.to = Math.min(rest.max, Math.max(rest.to, t + CFG.STORY.hands.restGap)); return; } rest = null; } if (tapRes) tapRes(); else if (hands) hands = Math.min(3, hands + 1); }
+  /* while the hands are at work a stray thumb on Skip only asks; a second press skips */
+  let sure = 0, asked = 0;      /* a drumming thumb is not an answer: the second press counts only after `sureGap` without one */
+  const unsure = () => { sure = 0; const b = $('thskip'); b.innerHTML = 'Skip &#9654;&#9654;'; b.classList.remove('ask'); };
   function skipAll() { if (skip) return; skip = true; for (const w of tweens.splice(0)) { w.obj[w.key] = w.to; w.res(); } for (const tm of timers.splice(0)) tm.res(); for (const a of actors) if (a.arrive) { a.x = a.tx; const f = a.arrive; a.arrive = null; f(); } if (tapRes) tapRes(); $('thskip').style.display = 'none'; }
 
   /* ---------------- actors ---------------- */
@@ -13080,7 +13212,7 @@ const THEATER = (() => {
     if (fade.a < 1) { cx.fillStyle = `rgba(8,6,16,${1 - Math.round(fade.a * 8) / 8})`; cx.fillRect(0, 0, W, H); }
   }
   function frame(dt) {
-    if (!on) return; dt = Math.min(dt, 0.1); t += dt;
+    if (!on) return; dt = Math.min(dt, 0.1); t += dt; if (sure && t > sure) unsure();
     for (let i = timers.length - 1; i >= 0; i--) { const tm = timers[i]; tm.t -= dt; if (tm.t <= 0) { timers.splice(i, 1); tm.res(); } }
     for (let i = tweens.length - 1; i >= 0; i--) { const w = tweens[i]; w.t += dt; const k = Math.min(1, w.t / w.d), e = w.how === 'in' ? k * k : w.how === 'out' ? k * (2 - k) : k * k * (3 - 2 * k); w.obj[w.key] = w.from + (w.to - w.from) * e; if (k >= 1) { tweens.splice(i, 1); w.res(); } }
     if (!world) return; stepActors(dt); if (hook) hook(dt);
@@ -13095,7 +13227,7 @@ const THEATER = (() => {
     if (root) return; root = document.createElement('div'); root.id = 'theater';
     root.innerHTML = '<div id="thtitle"></div><div id="thstage"><canvas id="thcv"></canvas><div id="thcard"></div><div id="thhand"></div></div><div id="thbox"><img id="thport" alt=""><b id="thname"></b><span id="thtext"></span><i id="thmore">&#9660;</i></div><button id="thskip">Skip &#9654;&#9654;</button><div id="thletter"><div class="sheet"><small></small><div class="lines"></div><em>Tap to fold the letter</em></div></div><div id="thchoice"></div>';
     $('app').appendChild(root); cv = $('thcv'); cx = cv.getContext('2d'); const l = mk(8, 8); lcv = l[0]; lx = l[1];
-    root.addEventListener('pointerup', e => { if (e.target.closest('#thskip')) { skipAll(); return; } if (e.target.closest('#thchoice')) return; tap(); });
+    root.addEventListener('pointerup', e => { if (e.target.closest('#thskip')) { if ((hands || rest && (!rest.to || t < rest.to)) && !(sure > t && t - asked >= CFG.STORY.hands.sureGap)) { asked = t; sure = t + CFG.STORY.hands.sure; $('thskip').textContent = 'Skip the scene?'; $('thskip').classList.add('ask'); } else skipAll(); return; } if (e.target.closest('#thchoice')) return; tap(); });
     window.addEventListener('resize', fit);
   }
   function fit() {
@@ -13108,30 +13240,30 @@ const THEATER = (() => {
   function boxOff() { $('thbox').style.visibility = 'hidden'; speaker = null; typing = null; }
   async function say(who, text, expr) {
     const a = who && who.id ? who : null, id = a ? a.id : who; if (skip) return;
-    const mine = ++sayN; speaker = a; const im = $('thport'), u = id && id !== 'you' ? UI.url('port_' + id + (expr || 0)) : ''; im.style.display = u ? 'block' : 'none'; if (u) im.src = u; $('thname').textContent = id ? NAMES[id] || '' : ''; $('thtext').textContent = ''; $('thbox').className = id ? '' : 'narr'; $('thbox').style.visibility = 'visible'; $('thmore').style.display = 'none';
+    const mine = ++sayN; speaker = a; if (rest && !rest.to) rest = { to: t + CFG.STORY.hands.rest, max: t + CFG.STORY.hands.restMax }; const im = $('thport'), u = id && id !== 'you' ? UI.url('port_' + id + (expr || 0)) : ''; im.style.display = u ? 'block' : 'none'; if (u) im.src = u; $('thname').textContent = id ? NAMES[id] || '' : ''; $('thtext').textContent = ''; $('thbox').className = id ? '' : 'narr'; $('thbox').style.visibility = 'visible'; $('thmore').style.display = 'none';
     typing = { s: text, n: 0 }; SND.chime(id, text.length);
     const tapped = await tapOr(text.length / 46 + 0.1); if (skip) return boxOff();
     if (tapped && typing) { typing = null; $('thtext').textContent = text; } typing = null; $('thtext').textContent = text; $('thmore').style.display = 'block';
     await tapOr(text.length / 16 + 2.6); if (skip) return boxOff(); $('thmore').style.display = 'none';
     timers.push({ t: 0.3, res() { if (sayN === mine) boxOff(); } });   /* nobody spoke next: put the box away */
   }
-  async function card(html, secs, clear) { if (skip) return; boxOff(); const c = $('thcard'); c.innerHTML = html; c.className = clear ? 'clear' : ''; c.style.display = 'flex'; await tapOr(secs || 3); c.style.display = 'none'; }
+  async function card(html, secs, clear) { if (skip) return; rest = null; boxOff(); const c = $('thcard'); c.innerHTML = html; c.className = clear ? 'clear' : ''; c.style.display = 'flex'; await tapOr(secs || 3); c.style.display = 'none'; }
   /* a job the player does by hand: o.n taps, and o.hit(i) plays each one. It cannot go wrong. The ring shows where;
      a player who only watches is not kept waiting, the cast finishes the job for them. Times in CFG.STORY.hands */
   async function work(o) {
     if (skip) return; boxOff(); const C = CFG.STORY.hands, el = $('thhand'); await wait(0.3); if (skip) return; hands = 1; let idle = watcher; el.innerHTML = o.text; el.style.display = 'block';
     const ring = actor(null, { z: 90, glow: true, draw: (c, X, Y, tt) => { if (o.busy || !o.at) return; const [px, py] = o.at(), k = (tt * 1.3) % 1, x0 = Math.round(px - cam.x); for (const [r, a] of [[7 + k * 8, 1 - k], [7, 1]]) { c.globalAlpha = Math.round(a * 4) / 4; for (let i = 0; i < 28; i++) { const q = i / 28 * TAU; c.fillStyle = '#16131c'; c.fillRect(Math.round(x0 + Math.cos(q) * r), Math.round(py + sin(q) * r) + 1, 2, 1); c.fillStyle = '#ffe28a'; c.fillRect(Math.round(x0 + Math.cos(q) * r), Math.round(py + sin(q) * r), 2, 1); } } c.globalAlpha = 1; } });
-    for (let i = 0; i < o.n && !skip; i++) { if (hands > 1) hands--; else { const did = await tapOr(idle ? (i ? C.next : C.again) : C.wait); if (skip) break; idle = !did; } if (i >= C.tell) el.style.display = 'none'; o.busy = 1; await o.hit(i); o.busy = 0; }
-    watcher = idle; hands = 0; el.style.display = 'none'; ring.vis = false;
+    for (let i = 0; i < o.n && !skip; i++) { if (hands > 1) hands--; else { const did = await tapOr(idle ? (i ? C.next : C.again) : C.wait); if (skip) break; idle = !did; } if (i >= C.tell || i === o.n - 1) el.style.display = 'none'; o.busy = 1; await o.hit(i); o.busy = 0; }
+    watcher = idle; hands = 0; rest = {}; unsure(); el.style.display = 'none'; ring.vis = false;
   }
   /* a letter is never skipped silently: it is filed, and the Journal keeps it */
   async function letter(id) {
-    const L = CFG.STORY.LETTERS[id]; S.story.letters[id] = 1; if (skip || !L) return; boxOff(); const el = $('thletter'), box = el.querySelector('.lines'); el.querySelector('small').textContent = L.head; box.innerHTML = L.lines.map(s => `<p>${s}</p>`).join('') + `<p class="sig">${L.sig}</p>`; el.style.display = 'flex'; SND.note(196, 0.12, 2.4);
+    const L = CFG.STORY.LETTERS[id]; S.story.letters[id] = 1; if (skip || !L) return; rest = null; boxOff(); const el = $('thletter'), box = el.querySelector('.lines'); el.querySelector('small').textContent = L.head; box.innerHTML = L.lines.map(s => `<p>${s}</p>`).join('') + `<p class="sig">${L.sig}</p>`; el.style.display = 'flex'; SND.note(196, 0.12, 2.4);
     const ps = box.querySelectorAll('p'); let all = false; for (let i = 0; i < ps.length && !all && !skip; i++) { ps[i].className += ' on'; all = await tapOr(1.5); } ps.forEach(p => { if (!/ on/.test(p.className)) p.className += ' on'; }); el.querySelector('em').style.visibility = 'visible';
     if (!skip) await tapOr(45); el.style.display = 'none'; el.querySelector('em').style.visibility = 'hidden';
   }
   /* a choice always waits for the player, even when the scene is being skipped */
-  function choice(title, opts) { boxOff(); const el = $('thchoice'); el.innerHTML = `<h3>${title}</h3>` + opts.map((o, i) => `<button data-i="${i}"><b>${o.t}</b><span>${o.d}</span></button>`).join(''); el.style.display = 'flex';
+  function choice(title, opts) { rest = null; boxOff(); const el = $('thchoice'); el.innerHTML = `<h3>${title}</h3>` + opts.map((o, i) => `<button data-i="${i}"><b>${o.t}</b><span>${o.d}</span></button>`).join(''); el.style.display = 'flex';
     /* a tap meant for the last line of speech must not choose: nothing counts for `choiceHold` seconds, and a press must start and end on the same button */
     const t0 = performance.now(), hold = CFG.STORY.choiceHold * 1000; let down = null; el.className = 'hold'; setTimeout(() => { el.className = ''; }, hold);
     return new Promise(res => { const d = e => { const b = e.target.closest('button'); down = b && performance.now() - t0 >= hold ? b : null; },
@@ -13140,7 +13272,7 @@ const THEATER = (() => {
 
   /* play one scene script from start to end */
   async function play(fn) {
-    if (on) return false; build(); on = true; skip = false; t = 0; timers = []; tweens = []; tapRes = null; watcher = false; fade.a = 0; flashA = 0; shakeT = 0; root.style.display = 'flex'; $('thskip').style.display = 'block'; boxOff(); hands = 0; $('thcard').style.display = $('thhand').style.display = 'none'; fit();
+    if (on) return false; build(); on = true; skip = false; t = 0; timers = []; tweens = []; tapRes = null; watcher = false; rest = null; unsure(); fade.a = 0; flashA = 0; shakeT = 0; root.style.display = 'flex'; $('thskip').style.display = 'block'; boxOff(); hands = 0; $('thcard').style.display = $('thhand').style.display = 'none'; fit();
     const paused = G.paused; G.paused = true; STORY.busy = true; UI.refresh();
     try { await fn(API); } catch (e) { console.error(e); }
     on = false; world = null; actors = []; timers = []; tweens = []; hook = null; root.style.display = 'none'; $('thletter').style.display = 'none'; $('thchoice').style.display = 'none'; G.paused = paused; STORY.busy = false; UI.refresh(); Store.save(); return true;
@@ -13482,7 +13614,7 @@ const SCENES = (() => {
     async credits(T, o) {
       const ch = CS.CHAPTERS[((o && o.ch) || 1) - 1], nx = CS.CHAPTERS[ch.n]; T.title(''); if (ch.n === 4) T.set('lumen', { day: 1 }); else if (ch.n === 2) T.set('quay', { time: 'mist' }); else if (ch.n === 3) T.set('wall', { time: 'qnight', reach: 'quarry', stair: 1, joined: 1, lamps: [54, 64, 74] }); else T.set('field'); T.cam(ch.n === 4 ? 170 : ch.n === 3 ? 110 : 230);
       await T.card(`<small>Chapter ${ch.n} complete</small><b>${ch.name}</b><small>${ch.done}</small>`, 6);
-      await T.card(`<small>Chapter ${ch.n + 1}</small><b>${nx ? nx.name : CS.NEXT}</b><small>${nx ? 'begins ' + (nx.at || 'in the ' + CFG.AREAS[ch.n].name) : 'in a later update'}</small>`, 5);
+      await T.card(`<small>Chapter ${ch.n + 1}</small><b>${nx ? nx.name : CS.NEXT}</b><small>${nx ? 'begins ' + (nx.at || 'in the ' + CFG.AREAS[ch.n].name) : 'the tram is waiting'}</small>`, 5);
     },
     /* shared by the later chapters' files */
     kit: { title, mid, out, rise, knock, sleeper, ring },
@@ -14268,7 +14400,7 @@ Object.assign(SCENES, (() => {
       Q.ell(14, 40, 8, 11, M.rope); Q.ell(14, 40, 5, 8, M.brown, -1); Q.rect(13, 25, 2, 5, M.iron); Q.rect(0, 68, 96, 4, M.wood); Q.rect(0, 72, 96, 2, M.woodD, -1); Q.rect(8, 58, 9, 10, M.glass); Q.rect(8, 57, 9, 2, M.brass); Q.rect(24, 62, 16, 6, M.iron); Q.rect(24, 62, 16, 1, M.iron, 2); Q.ball(60, 63, 6, 5, M.barleyD, 0); Q.rect(0, 90, 96, 8, M.woodD); Q.rect(50, 80, 22, 3, M.wood, 1); Q.rect(53, 83, 3, 8, M.woodD); Q.rect(66, 83, 3, 8, M.woodD); }, { outline: false });
     const bar = T.prop('th_bar', 92, 16, (Q, M) => { Q.rect(8, 6, 80, 5, M.iron); Q.rect(8, 6, 80, 1, M.grey, 2); Q.rect(8, 7, 80, 1, M.iron, 2); Q.rect(8, 10, 80, 1, M.iron, -2); Q.poly([[0, 1], [5, 0], [13, 5], [11, 11], [6, 8]], M.iron, 1); Q.line(0, 1, 11, 6, M.grey, 2); Q.poly([[86, 5], [91, 7], [91, 10], [86, 11]], M.iron, 1); });
     const fist = T.prop('th_fist', 18, 17, (Q, M) => { Q.ell(9, 8, 8, 7, M.leather); for (let i = 0; i < 4; i++) { Q.rect(3 + i * 3, 2 + (i === 0 || i === 3 ? 1 : 0), 2, 9, M.leather, 1); Q.rect(5 + i * 3, 3, 1, 8, M.leather, -2); } Q.rect(3, 12, 12, 2, M.leather, -1); Q.ell(13, 11, 3, 2, M.leather, 2); });
-    const sleeve = (c, x0, y0, x1, y1) => { const n = P(Math.hypot(x1 - x0, y1 - y0) / 2), nx = -(y1 - y0) / (n * 2), ny = (x1 - x0) / (n * 2); for (const [w, col, o] of [[9, '#140f1e', 0], [7.4, '#2a2440', 0], [5, '#3d355a', -1.6], [2, '#5a5080', -3.4]]) { c.fillStyle = col; for (let i = 0; i <= n; i++) { const k = i / n, r = w * (0.8 + k * 0.7), x = x0 + (x1 - x0) * k + nx * o, y = y0 + (y1 - y0) * k + ny * o; c.fillRect(P(x - r), P(y - r), P(r * 2), P(r * 2)); } } const L = n * 2, ux = (x1 - x0) / L, uy = (y1 - y0) / L; for (let d = 3; d < 17; d++) for (let e = -10; e <= 10; e++) { const lip = d < 6 || d > 14; if (Math.abs(e) > (lip ? 10 : 9)) continue; c.fillStyle = Math.abs(e) > (lip ? 9 : 8) || d === 3 || d === 16 ? '#140f1e' : lip ? '#a86c42' : e < -4 ? '#a86c42' : e > 5 ? '#54301c' : '#7a4a2c'; c.fillRect(P(x0 + ux * d - uy * e), P(y0 + uy * d + ux * e), 2, 2); } };
+    const sleeve = (c, x0, y0, x1, y1) => { const n = P(Math.hypot(x1 - x0, y1 - y0) / 2), nx = -(y1 - y0) / (n * 2), ny = (x1 - x0) / (n * 2); for (const [w, col, o] of [[9, '#141a1c', 0], [7.4, '#2f4a42', 0], [5, '#4d6e62', -1.6], [2, '#6f9384', -3.4]]) { c.fillStyle = col; for (let i = 0; i <= n; i++) { const k = i / n, r = w * (0.8 + k * 0.7), x = x0 + (x1 - x0) * k + nx * o, y = y0 + (y1 - y0) * k + ny * o; c.fillRect(P(x - r), P(y - r), P(r * 2), P(r * 2)); } } const L = n * 2, ux = (x1 - x0) / L, uy = (y1 - y0) / L; for (let d = 3; d < 17; d++) for (let e = -10; e <= 10; e++) { const lip = d < 6 || d > 14; if (Math.abs(e) > (lip ? 10 : 9)) continue; c.fillStyle = Math.abs(e) > (lip ? 9 : 8) || d === 3 || d === 16 ? '#140f1e' : lip ? '#a86c42' : e < -4 ? '#a86c42' : e > 5 ? '#54301c' : '#7a4a2c'; c.fillRect(P(x0 + ux * d - uy * e), P(y0 + uy * d + ux * e), 2, 2); } };
     const turned = (c, p, x, y, a, ax, ay, flip) => { c.save(); c.translate(P(x), P(y)); if (flip) c.scale(-1, 1); c.rotate(Math.round(a / 0.035) * 0.035); c.drawImage(p.c, -ax, -ay); c.restore(); };
 
     const boards = [[44, 0.02], [68, -0.03], [92, 0.015]].map(([y, a], i) => ({ i, x: 170, y, a, up: 0, side: 0, off: 0 }));
