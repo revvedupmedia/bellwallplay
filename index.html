@@ -213,7 +213,7 @@ kbd{display:none;font:inherit;font-size:9px;line-height:1;background:var(--navy)
 #thcard{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;background:#000;color:#f4e9c8;font-size:15px;letter-spacing:.08em;padding:14px}#thcard.clear{background:rgba(8,6,16,.6)}#thcard b{color:var(--brassL);font-size:1.45em;letter-spacing:.12em;text-shadow:2px 2px 0 var(--brassD)}#thcard small{font-size:.75em;color:var(--parch2);font-weight:400}
 #thbox{position:relative;width:calc(100% - 16px);min-height:76px;background:rgba(233,220,184,.98);border:3px solid var(--brass);box-shadow:0 0 0 2px #000;padding:7px 22px 7px 60px;font-size:14px;line-height:1.3;color:var(--ink);visibility:hidden}#thbox.narr{padding-left:12px;font-weight:400;font-style:italic;text-align:center;display:flex;align-items:center;justify-content:center}
 #thport{position:absolute;left:6px;top:6px;width:46px;height:46px;image-rendering:pixelated;border:2px solid var(--brassD)}#thname{display:block;font-size:.75em;color:var(--brassD);margin-bottom:2px}
-#thhand{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;white-space:nowrap;background:rgba(27,36,64,.92);color:#ffe9b0;border:2px solid var(--brass);padding:6px 14px;font-size:14px;z-index:2;pointer-events:none}
+#theater.over #thhand{top:8px}#thhand{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);display:none;white-space:nowrap;background:rgba(27,36,64,.92);color:#ffe9b0;border:2px solid var(--brass);padding:6px 14px;font-size:14px;z-index:2;pointer-events:none}
 #thmore{position:absolute;right:7px;bottom:3px;font-style:normal;font-size:11px;color:var(--brassD);animation:thb .7s steps(2) infinite}@keyframes thb{50%{transform:translateY(3px)}}
 .rplank{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:46px;padding:2px 6px;position:relative;white-space:nowrap}.rplank+button{flex:none;white-space:nowrap}@media (max-height:480px){.rplank{gap:4px;font-size:12px}.rplank kbd{display:none}}.rplank.no{filter:grayscale(.8);opacity:.6}.rplank.ready{animation:rpk .8s steps(2) infinite}@keyframes rpk{50%{box-shadow:0 0 0 3px #ffe28a}}.rplank.hit{transform:translateY(2px)}
 #theater #thskip.ask{background:var(--brass);color:#1b2440;border-color:#f4e9c8}#thskip{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top,0px));font:inherit;font-size:11px;color:#f4e9c8;background:rgba(27,36,64,.88);border:2px solid var(--brassD);padding:7px 10px;min-height:0;z-index:2;box-shadow:none}
@@ -285,7 +285,7 @@ kbd{display:none;font:inherit;font-size:9px;line-height:1;background:var(--navy)
 /* The loading screen. It runs before the game's own script has arrived, so it is plain old JavaScript.
    BOOT.set(0..1, text) fills the bell: the first half is this file coming in, the rest is told by 90-main.js. */
 var BOOT = (function () {
-  var $ = function (id) { return document.getElementById(id); }, fill = document.querySelector('.bfill'), bar = document.querySelector('.bbar i'), size = +'6489487' || 6e6, at = 0, old = false;
+  var $ = function (id) { return document.getElementById(id); }, fill = document.querySelector('.bfill'), bar = document.querySelector('.bbar i'), size = +'6510199' || 6e6, at = 0, old = false;
   var g = $('bootbell').cloneNode(true); g.removeAttribute('id'); fill.appendChild(g);
   var B = { begun: false, set: function (p, text) { at = Math.max(at, Math.min(1, p)); fill.style.height = Math.round(at * 50) * 2 + '%'; bar.style.width = Math.round(at * 100) + '%'; if (text) $('bootmsg').textContent = text + ' ' + Math.round(at * 100) + '%'; },
     /* something is wrong: say so and offer another try */
@@ -305,7 +305,7 @@ var BOOT = (function () {
    To add content: append to AREAS / SLP / DEF / MOD / RESO / WARDENS …
    ===================================================================== */
 const CFG = {
-  VERSION: '0.5 Almanac', SAVE_VERSION: 11, SAVE_KEY: 'bellwall_save_v1',
+  VERSION: '0.5 Almanac', SAVE_VERSION: 12, SAVE_KEY: 'bellwall_save_v1',
   TICK: 1 / 30,
 
   /* ---- world geometry (metres) ---- */
@@ -1043,7 +1043,9 @@ CFG.STORY = {
   GOALS: { show: 5, showEnd: 8, road: 'Take the tram out, level by level.', areas: ['Barley Reach', 'Millrace', 'Quarry'], opens: {
     city: ['City', 'The city opens. The Woken can rebuild it.'], foundry: ['Foundry', 'The Foundry opens. It starts research.'], recast: ['Recast', 'You can melt the bell and pour it stronger.'], vigils: ['Vigils', 'Vigils open: three short fights a day.'],
     moon: ['Moon Nights', 'Moon Nights begin, one day in seven.'], under: ['Undercroft', 'The way down to the Undercroft opens.'], long: ['Long Night', 'The Long Night opens. It has no last wave.'], pilgrim: ['Pilgrimages', 'Pilgrimages open: five maps in a row.'] } },
-  hands: { wait: 4, again: 1, next: 0.3, tell: 4, rest: 0.6, restGap: 0.35, restMax: 2, sure: 2.5, sureGap: 0.6 }, choiceHold: 0.6,     /* seconds a choice ignores taps after it appears */
+  hands: { wait: 4, again: 1, next: 0.3, tell: 4, rest: 0.6, restGap: 0.35, restMax: 2, sure: 2.5, sureGap: 0.6,
+    /* knocking at the cellar: seconds before the Warden knocks alone, how long a second knock is waited for, the pause that ends a knock after that, the most knocks heard, the quickest two, his own three, the silence before the answer */
+    knock: { wait: 4, second: 2.2, hush: 1.6, max: 8, least: 0.1, own: [0.34, 0.34], still: 0.5 } }, choiceHold: 0.6,     /* seconds a choice ignores taps after it appears */
   STEPS: [
     { id: 'hook',    kind: 'scene', night: 4,  name: 'The Empty Hook',        goal: 'Hold the wall until Dusk.' },
     { id: 'farm',    kind: 'stop',  night: 7,  stop: 'farm',   name: 'The Hale Farm',      goal: 'By day, win at Hollow Farmstead.' },
@@ -1169,7 +1171,7 @@ CFG.STORY = {
   NIGHTS: {
     back: 2, ease: 0.88, easeMin: 0.45,     /* each lost try thins the crowd a little */
     /* The Late Tram: it rolls in from far down the road; the gate will not open while the Drift is high */
-    tram:    { title: 'The Late Tram', from: 46, wait: 17, home: 11.5, z: 7.2, secs: 75, roll: 1.6, near: 2.6, crowd: 4, slow: 0.35, gateFrac: 0.3, count: 2.2 },
+    tram:    { title: 'The Late Tram', from: 46, wait: 17, home: 11.5, z: 7.2, secs: 75, roll: 1.6, wheel: 2.2, near: 2.6, crowd: 4, slow: 0.35, gateFrac: 0.3, count: 2.2 },
     /* The Lantern in the Barley: an old man crosses the lane to the gate. A crowd round him fills his fear */
     lantern: { title: 'The Lantern in the Barley', from: 25, home: 11.5, homeZ: 7.2, secs: 55, near: 2.2, nearZ: 2.6, crowd: 3, fear: 0.07, calm: 0.06, toll: 0.3, count: 1.5 },
     /* The Quiet Night: no Toll until the bell is banded */
@@ -5929,7 +5931,14 @@ ART_STEPS.push(() => {
   });
   one('dtram_door', 11, 24, 5, 0, S => { S.rect(0, 0, 11, 24, M.tramR); S.rect(1, 1, 9, 10, M.glass); S.line(2, 9, 7, 3, M.white); S.rect(0, 12, 11, 1, M.gold); S.rect(8, 15, 2, 3, M.brass); S.grade(0, 0, 11, 24, M.tramR, 1, -1); }, { outline: false });
   one('dwheel', 9, 9, 4, 4, S => { S.ell(4, 4, 4, 4, M.dark); S.ell(4, 4, 3, 3, M.iron); S.line(1, 4, 7, 4, M.grey); S.line(4, 1, 4, 7, M.grey); S.p(4, 4, M.brass); S.p(2, 2, M.grey); S.p(6, 6, M.grey); });
-  one('rail', 32, 4, 0, 1, S => { S.rect(0, 0, 32, 1, M.grey); S.rect(0, 0, 32, 1, M.grey, 1); for (let x = 2; x < 32; x += 6) S.rect(x, 1, 3, 2, M.woodD); S.rect(0, 3, 32, 1, M.iron); }, noOut);
+  /* the tram line past the gate: a low bed of broken stone, sleepers across it, two rails. One look per area, three lengths each so the pattern does not repeat.
+     The near rail is where the wheels stand: the row 4 px above the foot of the tile */
+  [[M.brown, M.earth, M.barleyD], [M.stoneD, M.stone, M.greenD], [M.ochreD, M.sand, M.ochre]].forEach(([bed, chip, weed], ai) => { for (let v = 0; v < 3; v++) one('track' + ai + v, 64, 14, 0, 4, S => { const n = ai * 31 + v * 7;
+    for (let x = 0; x < 64; x++) { const top = 1 + (hash2(x >> 1, 1, n) > 0.55 ? 1 : 0), bot = 12 + (hash2(x >> 1, 2, n) > 0.5 ? 1 : 0); for (let y = top; y <= bot; y++) S.p(x, y, bed, y >= bot - 1 ? -2 : y === top ? 1 : hash2(x, y, n) > 0.8 ? -1 : 0); }
+    for (let i = 0; i < 46; i++) { const x = hash2(i, 3, n) * 62 | 0, y = 2 + (hash2(i, 4, n) * 10 | 0); S.rect(x, y, 2, 1, chip, hash2(i, 5, n) > 0.5 ? 1 : 0); S.p(x + 1, y + 1, bed, -2); }
+    for (let i = 0; i < 8; i++) { const x = i * 8 + 1 + (hash2(i, 6, n) > 0.8 ? 1 : 0), o = hash2(i, 7, n) > 0.7 ? -1 : 0; S.rect(x, 2, 5, 10, M.woodD, o); S.rect(x, 2, 5, 1, M.wood, o); S.rect(x + 4, 3, 1, 9, M.woodD, -2); S.rect(x, 12, 5, 1, M.woodD, -3); if (hash2(i, 8, n) > 0.5) S.rect(x + 1, 6, 1, 3, M.woodD, -2); }
+    for (const y of [4, 9]) { S.rect(0, y, 64, 1, M.grey, 2); S.rect(0, y + 1, 64, 1, M.iron, -1); for (let i = 0; i < 8; i++) S.rect(i * 8 + 3, y + 1, 1, 1, M.rust); } S.rect(63, 9, 1, 2, M.dark); if (v === 1) S.rect(29, 10, 6, 1, M.rust);
+    for (let i = 0; i < 5; i++) { const x = 2 + (hash2(i, 9, n) * 60 | 0), h = 2 + (hash2(i, 10, n) * 2 | 0); if (i % 2) for (let k = 0; k < h; k++) S.p(x + (k > 1 ? 1 : 0), 13 - k, weed, k); else { S.p(x, 1, weed, 1); S.p(x + 1, 0, weed, 1); S.p(x + 1, 1, weed); } } }, noOut); });
   one('road', 32, 9, 0, 0, S => { const rr = mulberry(9); for (let y = 0; y < 9; y++) for (let x = 0; x < 32; x++) { const edge = y === 0 || y === 8; if (edge && ((x + y) & 1)) continue; S.p(x, y, M.dust, (rr() < 0.18 ? -1 : 0) + (y < 2 ? 1 : y > 6 ? -1 : 0)); } for (let i = 0; i < 5; i++) S.p(rr() * 32, 2 + rr() * 5, M.stone); }, noOut);
   one('dpole', 14, 60, 2, 0, S => { S.rect(1, 4, 2, 56, M.woodD); S.rect(1, 4, 1, 56, M.wood); S.line(2, 8, 12, 5, M.iron); S.line(2, 14, 9, 7, M.iron); S.p(12, 6, M.gold); S.rect(0, 58, 4, 2, M.stoneD); });
   one('sack', 8, 8, 4, 0, S => { S.ball(4, 5, 3.4, 3, M.canvas, 2); S.rect(3, 0, 2, 2, M.canvas); S.p(3, 2, M.rope); S.p(4, 2, M.rope); S.p(5, 5, M.leather); });
@@ -7858,7 +7867,7 @@ function newRun() {
 /* `at` names the step the story stands on (`step` is its number); `won` keeps a story Night that was won but whose
    closing scene has not played; `gate` is the count of won Nights after which the next step may open;
    `errand`, `end` and `ends` are for the endings: what was made right later, the ending chosen, the endings seen */
-function newStory() { return { step: 0, at: '', tries: 0, done: 0, letters: {}, boons: {}, pick: {}, errand: {}, won: {}, end: '', ends: {}, gate: 0 }; }
+function newStory() { return { step: 0, at: '', tries: 0, done: 0, letters: {}, boons: {}, pick: {}, errand: {}, won: {}, end: '', ends: {}, gate: 0, knock: 0 }; }   /* knock: the player's own knock on the Hales' cellar door, the gaps in ms ([] = one knock), 0 = never knocked. The ending gives it back */
 /* `step` and `at` must agree. Whichever is further along wins, so a save that visited an older build never loses a step */
 function storyFix(st) { const L = CFG.STORY.STEPS, n = L.length; st.step = Math.max(0, Math.min(n, st.step | 0)); const i = st.at ? L.findIndex(s => s.id === st.at) : -1; if (i > st.step) st.step = i; st.at = st.step < n ? L[st.step].id : ''; st.done = st.step >= n ? 1 : 0; }
 /* the road of Chapter Five: stars per level (bits), squad, notes carried, powers bought */
@@ -7900,6 +7909,8 @@ const MIGRATIONS = {
   9(s) { s.set = s.set || {}; s.set.autoSweep = s.set.skipDays ? 1 : 0; },
   /* v11: four volume sliders, all full. Sound and Music switches stay as the player left them */
   10(s) { s.set = s.set || {}; if (!s.set.vol || typeof s.set.vol !== 'object') s.set.vol = { music: 1, sfx: 1, amb: 1, ui: 1 }; },
+  /* v12: room for the player's own knock. Nothing moves */
+  11(s) { if (!s.story || typeof s.story !== 'object') s.story = newStory(); if (!Array.isArray(s.story.knock)) s.story.knock = 0; },
 };
 /* game speed: Nights keep the player's choice; a Day has its own, back to x1 at every battle */
 const speedX = () => 1 + ((G.day ? G.day.fast : S.set.fast) | 0);
@@ -9051,9 +9062,7 @@ const CH = (() => {
       if (s.x > k.wait) { s.x = Math.max(k.wait, s.x - (k.from - k.wait) / k.secs * (swarm ? k.slow : 1) * dt); if (swarm && s.say <= 0) { s.say = 5; FX.text(s.x, 2.4, k.z, 'SWARMED', 3); } s.k = 1 - (s.x - k.wait) / (k.from - k.wait); s.txt = swarm ? 'The tram is swarmed. Mark the crowd.' : 'Hold the wall. The tram is coming.'; s.bad = swarm; }
       else if (high && !s.in) { if (s.say <= 0) { s.say = 4; FX.text(6, 6, 0, 'THE GATE IS BLOCKED. TOLL!', 2); } s.k = 1; s.txt = 'The Drift blocks the gate. Toll!'; s.bad = true; }
       else { s.in = 1; s.x -= k.roll * dt; s.txt = 'The gate is open.'; s.bad = false; if (s.x <= k.home) { s.x = k.home; Night.finish(true); } }
-      const a = s.a || (s.a = { f: 'dtram', z: k.z, y: 0 }); a.x = s.x; a.rot = Math.sin(N.t * 22) * 0.008;
-      const l = s.l || (s.l = { f: 'halo', z: k.z - 0.1, y: 1.1, unlit: 1, sc: 0.6, tint: [1, 0.8, 0.5] }); l.x = s.x - 1.4;
-      STORY.actors = [a, l];
+      const a = s.a || (s.a = { car: 1, z: k.z, x: s.x, turn: 0 }), d = s.x - a.x; a.turn -= d * k.wheel; a.x = s.x; a.rot = d ? Math.sin(N.t * 22) * 0.008 : 0; STORY.actors = [a];
     },
     /* The Lantern in the Barley: an old man crosses the lane toward the gate. A crowd close round him fills his fear */
     lantern(N, dt, s) {
@@ -9895,7 +9904,7 @@ const SCN = (() => {
     if (ai === 1) { for (const x of [3, 10.5, 18, 26]) props.push({ f: 'willow', x, z: -18.5, k: 'willow', ph: x }); props.push({ f: 'millhouse', x: 9, z: -57, k: 'static' }, { f: 'wheel', x: 13.6, z: -56.8, k: 'wheel', oy: 20 }, { f: 'millhouse', x: 27, z: -57.5, k: 'static' });
       for (let i = 0; i < 26; i++) props.push({ f: 'reeds', x: fx(0.5, 30), z: rndA() < 0.5 ? -11.2 : -16.4, k: 'reeds', v: i }); for (const x of [6.5, 21]) props.push({ f: 'heron', x, z: -14, k: 'heron', ph: x }); props.push({ f: 'boat', x: 30, z: -13.6, k: 'boat' }); field('reeds', 30); }
     if (ai === 2) { props.push({ f: 'crane', x: 9, z: -44, k: 'crane', ph: 1 }, { f: 'crane', x: 24, z: -30, k: 'crane', ph: 3 }, { f: 'ledge', x: 4.4, z: -4.6, k: 'static' }); for (let i = 0; i < 38; i++) props.push({ f: 'rock' + (i % 3), x: fx(1, 30), z: rndA() < 0.6 ? fx(-56, -18) : fx(5, 34), k: 'static' }); for (let i = 0; i < 2; i++) props.push({ f: 'devil', x: 12 + i * 9, z: -30 - i * 9, k: 'devil', ph: i * 3 }); for (let i = 0; i < 2; i++) props.push({ f: 'hawk', k: 'hawk', ph: i * 2.6 }); }
-    dress(ai, rndA); LOOK.dress(ai, props, rndA, life.lamps);
+    dress(ai, rndA); LOOK.dress(ai, props, rndA, life.lamps); { const T = DSC.HOME.z, off = p => { if (p.z !== undefined && p.z > T - 1.6 && p.z < T + 7) p.z = p.z < T ? T - 1.9 : p.z + 6.5; }; props.forEach(off); life.lamps.forEach(off); }      // nothing grows or stands on the tram line, or hides it
     fogs = []; for (let i = 0; i < 9; i++) fogs.push({ x: CFG.LOOK.end - 6 + (i % 5) * 1.9, z: i < 3 ? 2 - i * 4 : -42 + i * 4.4, y: 0.4 + (i % 3) * 1.1, v: i % 4, ph: i * 1.7 });
     R.groundU().uTile.value = R.groundTex[ai]; R.groundU().uRiver.value[2] = ai === 1 ? 1 : 0; const gm = R.groundMap[ai]; if (gm) { R.groundU().uMap.value = gm; R.groundU().uMapR.value.set(gm.rect); } else R.groundU().uMapR.value.set([0, 0, 0, 0]);
   }
@@ -10065,7 +10074,7 @@ const SCN = (() => {
       WS(F['pip' + d.r], p[0] - 7, p[1] + 1, p[2] - 0.0002, 0, 1, 1, 1, 1, 1, 0, 0.6); if (d.blind > 0) WS(F.crow_sit, p[0] + 1, p[1] + 21, p[2] - 0.0003); if (sil && (view.time * 2 | 0) & 1) text('SHH', R.WA[0], 0, R.WA[2], p[0], p[1] + 26, 0.7, 0.85, 1, 1); }
     if (N) N.sentries.forEach((s, k) => WS(R.AN.sentry_[s.fire > 0 ? 1 : 0], -1 - k * 9, lastTop + 14, 0.0035));
     const wid = N && N.warden ? N.warden.id : (!N && S.run.warden); if (wid && F['wd_' + wid + '_i0']) { const Wd = N && N.warden, act = Wd && (Wd.act > 0 || Wd.fire > 0); WS(act ? R.AN['wd_' + wid + '_f'][Wd.act > 0 ? (view.time * 10 | 0) % 3 : clamp(Math.floor((0.25 - Wd.fire) / 0.085), 0, 2)] : R.AN['wd_' + wid + '_i'][(view.time * 3.2 | 0) % 4], -52, lastTop + 15 + (win ? Math.round(Math.abs(Math.sin(cheer * 6)) * 3) : 0), 0.0075); if (Wd && Wd.buff > 0) glow(F.halo, R.WA[0], 0, R.WA[2], -48, lastTop + 28, 1.3, 1, 0.5, 0.3, 0.5, 0); }
-    if (STORY.actors) for (const a of STORY.actors) { if (a.ws) WS(typeof a.f === 'string' ? (R.AN[a.f] ? R.AN[a.f][(view.time * (a.fps || 4) | 0) % R.AN[a.f].length] : F[a.f]) : a.f, a.x, a.y + (a.top ? lastTop : 0), a.bias || 0.003, a.rot || 0, a.sx || 1, 1, 1, 1, 1, a.flash || 0); else spr(typeof a.f === 'string' ? (R.AN[a.f] ? R.AN[a.f][(view.time * (a.fps || 6) | 0) % R.AN[a.f].length] : F[a.f]) : a.f, a.x, a.y || 0, a.z || 0, 0, 0, a.rot || 0, (a.sx || 1) * (a.sc || 1), a.sc || 1, a.tint ? a.tint[0] : 1, a.tint ? a.tint[1] : 1, a.tint ? a.tint[2] : 1, a.flash || 0, a.unlit || 0, a.bias || 0, 0); }
+    if (STORY.actors) for (const a of STORY.actors) { if (a.car) DSC.drawCar(a.x, a.z, a.turn || 0, a.rot || 0, 1, a.open); else if (a.ws) WS(typeof a.f === 'string' ? (R.AN[a.f] ? R.AN[a.f][(view.time * (a.fps || 4) | 0) % R.AN[a.f].length] : F[a.f]) : a.f, a.x, a.y + (a.top ? lastTop : 0), a.bias || 0.003, a.rot || 0, a.sx || 1, 1, 1, 1, 1, a.flash || 0); else spr(typeof a.f === 'string' ? (R.AN[a.f] ? R.AN[a.f][(view.time * (a.fps || 6) | 0) % R.AN[a.f].length] : F[a.f]) : a.f, a.x, a.y || 0, a.z || 0, 0, 0, a.rot || 0, (a.sx || 1) * (a.sc || 1), a.sc || 1, a.tint ? a.tint[0] : 1, a.tint ? a.tint[1] : 1, a.tint ? a.tint[2] : 1, a.flash || 0, a.unlit || 0, a.bias || 0, 0); }
   }
 
   /* ---- the horde ---- */
@@ -10186,7 +10195,7 @@ const SCN = (() => {
     LOOK.update(G.frameDt || dt);
     view.panX = S.set.motion ? 0 : Math.sin(view.time * 0.21) * 4; view.panY = S.set.motion ? 0 : Math.sin(view.time * 0.13) * 1.5; R.buildCamera(); wpx = R.project(R.WA[0], R.WA[1], R.WA[2]);
     const nightK = environment(dt);
-    if (runView) DSC.draw(dt); else { backdrop(dt, nightK); city(dt, nightK); wall(dt, nightK); drawStains(dt); horde(dt); LOOK.draw(dt, boss); if (G.day) DSC.drawHome(dt); weather(dt, nightK); }
+    if (runView) DSC.draw(dt); else { backdrop(dt, nightK); city(dt, nightK); wall(dt, nightK); drawStains(dt); horde(dt); LOOK.draw(dt, boss); DSC.drawTrack(ai); if (G.day) DSC.drawHome(dt); weather(dt, nightK); }
     overlays(dt);
   }
 
@@ -10466,18 +10475,31 @@ const DSC = (() => {
 
   /* ================= the tram at the gate (Day Map at home, heading home, Quick Day) ================= */
   function shadow1(x, z) { spr(F.shadow, x, 0, z, 0, -1, 0, 1.6, 1, 1, 1, 1, 0, 0, 0.0006, 0); }
+  /* the line itself lies there day and night, whether the tram is home or not */
+  let TIES = null;
+  function drawTrack(ai) {
+    /* one sleeper at a time, so the line steps down with the road a pixel at a time instead of lying across the picture like a ruler */
+    if (!TIES || TIES.F !== F) { TIES = { F, a: [0, 1, 2].map(k => { const o = []; for (let v = 0; v < 3; v++) for (let q = 0; q < 8; q++) { const t = F['track' + k + v]; const x = t.x + q * 8, w = q < 7 ? 9 : 8; o.push([Object.assign({}, t, { x, w, h: 9, ay: -1 }), Object.assign({}, t, { x, w, y: t.y + 9, h: 5 })]); } return o; }) }; }
+    const set = TIES.a[ai], X0 = HOME.x, b = R.project(X0, 0, HOME.z)[0], s1 = R.project(X0 + 20, 0, HOME.z)[0], s2 = R.project(X0 - 20, 0, HOME.z)[0];
+    const d1 = (s1 - b) / 20, d2 = (b - s2) / 20, c = (d2 - d1) / (s1 - s2), a = d1 + c * s1;      // the picture's x for a place on the line, and back again
+    /* each piece is two: the far rail behind the wheels, and the near rail they stand on with the stones before it */
+    for (let i = Math.floor(-b / 8) - 2, n = Math.ceil((R.W - b) / 8) + 1; i <= n; i++) { const s = b + i * 8, t = i + 800, f = set[Math.floor(hash2(t >> 3, 3, 7) * 3) * 8 + (t & 7)], x = X0 + (s - b) / (a - c * s); spr(f[0], x, 0, HOME.z, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0.0009, 0); spr(f[1], x, 0, HOME.z, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, -0.0018, 0); }
+  }
+  /* the tram as it stands on the line in the home view, by day and in a story Night: body, door, four wheels, shadow, lamp. `turn` is how far the wheels have rolled */
+  function drawCar(x, z, turn, rot, sy, open) {
+    spr(F.dtram, x, 0, z, 0, 5, rot, 1, sy, 1, 1, 1, 0, 0, 0, 0); if (!open) spr(F.dtram_door, x, 0, z, -7, 14, rot, 1, sy, 1, 1, 1, 0, 0, -0.0004, 0);
+    for (let i = 0; i < 4; i++) spr(F.dwheel, x, 0, z, AXLES[i], 5, turn, 1, 1, 1, 1, 1, 0, 0, -0.0006, 0);
+    spr(F.shadowL, x - 3.4, 0, z + 0.3, 0, -2, 0, 2.1, 1, 1, 1, 1, 0, 0, 0.0008, 0); glow(F.halo, x + 0.6, 2.4, z, 0, 0, 0.7 + 0.1 * Math.sin(view.time * 9), 1, 0.85, 0.5, 0.5, 0);
+  }
+  const AXLES = [-61, -50, -21, -10];
   function drawHome(dt) {
     const D = G.day; if (!D) return; const x = tramX(), z = tramZ(), idle = Math.abs(tramOff) < 0.01, open = D.phase === 'map' && idle, rot = (idle ? Math.sin(view.time * 31) * 0.004 : Math.sin(view.time * 20) * 0.012) + Math.sin(view.time * 26) * tramKick * 0.035, sy = 1 - tramKick * 0.07 * Math.abs(Math.sin(view.time * 18));
-    for (let i = -3; i < 4; i++) S0(F.rail, x - 16 + i * 3.14, 0, z + 0.35, 0, 0, 0.0009);
-    spr(F.dtram, x, 0, z, 0, 5, rot, 1, sy, 1, 1, 1, 0, 0, 0, 0); if (!open) spr(F.dtram_door, x, 0, z, -7, 14, rot, 1, sy, 1, 1, 1, 0, 0, -0.0004, 0);
-    for (const ox of [-61, -50, -21, -10]) spr(F.dwheel, x, 0, z, ox, 5, wheel, 1, 1, 1, 1, 1, 0, 0, -0.0006, 0);
-    spr(F.shadowL, x - 3.4, 0, z + 0.3, 0, -2, 0, 2.1, 1, 1, 1, 1, 0, 0, 0.0008, 0); glow(F.halo, x + 0.6, 2.4, z, 0, 0, 0.7 + 0.1 * Math.sin(view.time * 9), 1, 0.85, 0.5, 0.5, 0);
+    drawCar(x, z, wheel, rot, sy, open);
     lampT -= dt; if (lampT <= 0) { lampT = idle ? 0.5 : 0.09; part(F.steam, x - 5.2 + (rnd() - 0.5) * 0.2, 5.1, z, (rnd() - 0.5) * 0.5 - (tramOff - lastOff) * 8, 1.6 + rnd(), 0, 0.9, { grow: 1.6, drag: 1, unlit: 0.6 }); }
     for (const px of [3, 16, 29]) S0(F.dpole, px, 0, HOME.z - 0.9);
-    if (open) Day.deck().forEach((id, i) => { const a = AN('df_' + id + '_i'); if (!a) return; const cx = HOME.x + 1 + i * 1.15, cz = HOME.z + 0.4 + (i & 1) * 0.5; S0(a[(view.time * 3 + i * 1.3 | 0) % a.length], cx, 0, cz); shadow1(cx, cz); });
+    if (open) Day.deck().forEach((id, i) => { const a = AN('df_' + id + '_i'); if (!a) return; const cx = HOME.x + 1 + i * 1.15, cz = HOME.z + 2.2 + (i & 1) * 0.5; S0(a[(view.time * 3 + i * 1.3 | 0) % a.length], cx, 0, cz); shadow1(cx, cz); });
     const t = view.time; for (const b of bfly) { const a = t * 0.6 + b.ph; spr(F['bfly' + ((t * 9 + b.ph | 0) & 1)], b.x + Math.sin(a) * 2.2, b.y + Math.sin(a * 2.3) * 0.5, 4 + b.z + Math.cos(a * 0.7), 0, 0, 0, Math.cos(a) > 0 ? 1 : -1, 1, 1, 1, 1, 0, 1, 0, 0); }
     if (rnd() < dt * 3) part(F.petal, 4 + rnd() * 24, 0.5 + rnd() * 3, 4 + rnd() * 6, -0.3 - rnd() * 0.4, 0.15, 0, 2.5, { unlit: 1, drag: 0.2 });
-    for (let i = 0; i < 4; i++) spr(F['fog' + (i % 4)], 6 + i * 7 + Math.sin(t * 0.15 + i * 2) * 2, 0.15, -0.5 + (i & 1) * 2, 0, 0, 0, 1.4, 0.45, 1.05, 1, 0.92, 0, 0.75, 0, 0.1);
     drawFly(dt);
   }
 
@@ -10862,7 +10884,7 @@ const DSC = (() => {
     toMap() { }, shed(id) { tramKick = 1; if (scene === 'battle') { spark(-3, 3, -2.8, 10, 'spark2', 6); say('UPGRADED', -3, 6.5, -2, 0, 0); } else { sparks(tramX() - 3, 3, tramZ(), 10, 'spark2', 6); SCN.floatText('UPGRADED', tramX() - 3, 6, tramZ(), 0, 1); } },
   };
   const kit = { slide, flight, part, later, spark, chip, dust, bleed, fxa, say, bar, shed, rowZ, rowY, rigAt, rigDur, slNames, AN, isRig, shad, pops, fly, viewW, buzz, F: () => F, kick(k) { tramKick = Math.max(tramKick, k); }, bellSwing() { bellRing = 1; }, heapJolt() { heapShake = 1; }, hold(x, s) { camV.hold = Math.max(camV.hold, s); } };
-  return { kit, update, draw, drawHome, fx, area, pan, laneAt, get scene() { return scene; }, get sunK() { return sunK; }, set aimX(v) { aimX = v; }, get aimX() { return aimX; }, tramX };
+  return { kit, update, draw, drawHome, drawTrack, drawCar, HOME, fx, area, pan, laneAt, get scene() { return scene; }, get sunK() { return sunK; }, set aimX(v) { aimX = v; }, get aimX() { return aimX; }, tramX };
 })();
 DFX = new Proxy(DSC.fx, { get: (o, k) => o[k] || (() => {}) });
 
@@ -11605,6 +11627,9 @@ SND = (() => {
     noteLand(k) { if (k === 'rain' && bufs.rainnote || k === 'ember' && rec('ember')) return; if (k === 'ember') { burst(0.42, 0.55, 700, 0.6, 'lowpass', 0, 0.3); tone(110, 0.3, 0.3, 'sine', 0, null, 0.5); } else burst(0.16, 1.4, 6000, 0.6, 'bandpass'); },
     stoneLand() { if (rec('stoneland')) return; burst(0.6, 0.5, 340, 0.6, 'lowpass', 0, 0.2); tone(52, 0.6, 0.55, 'sine', 0, null, 0.6); burst(0.16, 0.5, 2400, 1, 'bandpass', 0.06, 0.4); },
     /* a crowbar on an old nail: k = how far out it is already. `free` = out it comes */
+    /* knuckles on a wooden hatch: dull and close, or answered from below it, smaller and farther off */
+    wood(below, k) { const p = 1 + (k || 0) * 0.05; if (below) { burst(0.2, 0.07, 300, 0.9, 'lowpass', 0, 0.6); tone(148 * p, 0.17, 0.13, 'triangle', 0, null, 0.72); return; } burst(0.36, 0.045, 1150, 1.1, 'lowpass', 0, 0.5); tone(196 * p, 0.3, 0.1, 'triangle', 0, null, 0.62); tone(92, 0.24, 0.14, 'sine', 0, null, 0.7); },
+    bolt() { burst(0.16, 0.26, 1500, 3, 'bandpass', 0, 1.7); burst(0.3, 0.05, 700, 1.2, 'lowpass', 0.27); tone(310, 0.12, 0.09, 'triangle', 0.27, null, 0.7); },
     pry(k) { if (rec('pry')) return; const f = 620 + k * 420; tone(f, 0.12, 0.13, 'sawtooth', 0, null, 1.5); tone(f * 1.51, 0.06, 0.11, 'sawtooth', 0.02, null, 1.4); burst(0.2, 0.1, 1700, 5, 'bandpass', 0, 1.5); burst(0.22, 0.05, 420, 1, 'lowpass'); },
     nailOut() { if (rec('nailout')) return; burst(0.4, 0.05, 1900, 1.8, 'bandpass'); tone(170, 0.4, 0.1, 'triangle', 0, null, 0.5); tone(2900, 0.09, 0.3, 'sine', 0.05); tone(4350, 0.05, 0.2, 'sine', 0.05); },
     hinge() { if (rec('hinge')) return; for (let i = 0; i < 7; i++) tone(190 + (i * 37) % 90, 0.09, 0.12, 'sawtooth', i * 0.1, null, 1.25); burst(0.2, 0.8, 500, 0.8, 'lowpass', 0, 0.5); },
@@ -11699,7 +11724,7 @@ UI = (() => {
       if (ALM.open) { if (k === 'Escape' || k === 'a') { ALM.hide(); e.preventDefault(); } return; }
       if (el.modal.style.display === 'flex') { if (k === 'Escape') closeModal(); else if (k === 'Enter') { const b = el.modal.querySelector('button.go'); if (b) b.click(); } else return; e.preventDefault(); return; }
       if (k === 'Escape') { if (G.day && G.day.run && G.day.run.aim) G.day.run.aim = null; else settings(); e.preventDefault(); return; }
-      if (STORY.busy) return; if (RUI.open) { if (RUI.mapKey(k)) e.preventDefault(); return; } const D = G.day, N = G.night, road = D && D.phase === 'run' && D.road, run = D && D.phase === 'run' && D.run;
+      if (STORY.busy) { if (THEATER.on && !e.repeat && t.tagName !== 'BUTTON' && (k === ' ' || k === 'Enter')) { THEATER.tap(); e.preventDefault(); } return; } if (RUI.open) { if (RUI.mapKey(k)) e.preventDefault(); return; } const D = G.day, N = G.night, road = D && D.phase === 'run' && D.road, run = D && D.phase === 'run' && D.run;
       if (G.day) D.idle = 0;
       if (k === ' ') { e.preventDefault(); if (road) DUI.tap('ring'); else if (N) tollTap(); return; }
       if (k === 'Enter') { const b = [...document.querySelectorAll('#card button.go' + (D && (D.phase === 'result' || D.phase === 'home') ? ', #pbody button.go' : ''))].find(vis); if (b) { b.click(); e.preventDefault(); } return; }
@@ -12343,7 +12368,7 @@ const HOW = (() => {
         if (c) { x.fillStyle = '#3a3044'; x.fillRect(0, GY(), W, H); x.drawImage(c, ox, oy, cw, ch); x.fillRect(0, GY() + pan, W, H); } for (let i = 0; i < s.lit && i < s.win.length; i++) { const q = s.win[i], fx = ox + q[0], fy = oy + 200 - q[1]; x.fillStyle = '#ffdf88'; x.fillRect(fx, fy - 3, 2, 3); }
         glow(W / 2, 34, 70, Math.min(0.3, s.lit / 200)); s.o -= dt; if (s.o <= 0) { s.o = 0.45; s.wk.push({ x: W + 10, v: s.m++ % 3, t: rnd() }); } for (const w of s.wk) { w.t += dt; w.x -= 26 * dt; spr('woken' + w.v + '_w' + ((w.t * 7 | 0) % 4), w.x, -6 - pan); } const k = s.wk.length; s.wk = s.wk.filter(w => w.x > W / 2 + 6 || !(s.lit += 3)); if (s.wk.length < k) { s.n++; petals(W / 2 + 4, 14 - pan, 3); } word(s.lit >= s.win.length ? 'THE CITY WAKES' : 'lights come on', W - 46, 104, '#ffe9a0', 10); if (s.lit > s.win.length + 30) s.lit = 0; } },
     day: { start() { this.set(); }, set() { s.pt = 0; s.ph = 'in'; s.kick = 0; s.ringT = 9; s.ppl = Array.from({ length: 4 }, (_, i) => ({ v: i % 4, x: W + 12 + i * 20, tx: 84 + i * 15, vx: 0, t: rnd() })); },
-      draw(dt) { sky(1); s.pt += dt; if (s.ph === 'in' && s.pt > 3.6) this.ring(); spr('dtram', 76, 0); s.kick = Math.max(0, s.kick - dt * 2.2); s.ppl.sort((a, b) => b.tx - a.tx); for (const p of s.ppl) { p.t += dt; const n = 'bdf_drifter' + p.v + '_'; if (s.ph === 'in') { const mv = p.x > p.tx; if (mv) p.x = Math.max(p.tx, p.x - 40 * dt); const g = mv ? 'w' : 'g'; spr(n + g + anim(n + g, p.t), p.x, 0); } else { p.x += p.vx * dt; p.vx *= Math.max(0, 1 - dt * 2.2); const h = Math.abs(p.vx) > 8; spr(n + (h ? 'h' + Math.min(3, s.pt * 10 | 0) : 'i' + anim(n + 'i', p.t)), p.x, 0); } }
+      draw(dt) { sky(1); s.pt += dt; if (s.ph === 'in' && s.pt > 3.6) this.ring(); spr('dtram', 76, 5); spr('dtram_door', 69, 14); for (const ox of [-61, -50, -21, -10]) spr('dwheel', 76 + ox, 5); s.kick = Math.max(0, s.kick - dt * 2.2); s.ppl.sort((a, b) => b.tx - a.tx); for (const p of s.ppl) { p.t += dt; const n = 'bdf_drifter' + p.v + '_'; if (s.ph === 'in') { const mv = p.x > p.tx; if (mv) p.x = Math.max(p.tx, p.x - 40 * dt); const g = mv ? 'w' : 'g'; spr(n + g + anim(n + g, p.t), p.x, 0); } else { p.x += p.vx * dt; p.vx *= Math.max(0, 1 - dt * 2.2); const h = Math.abs(p.vx) > 8; spr(n + (h ? 'h' + Math.min(3, s.pt * 10 | 0) : 'i' + anim(n + 'i', p.t)), p.x, 0); } }
         wave(66, 40, s.ringT, 0); s.ringT += dt; spr('ic_tbell', 62, 50, { rot: s.kick * 0.4 * Math.sin(s.t * 40) }); if (s.ph === 'in' && s.pt > 2.4) finger(66, 62); if (s.ph === 'out' && s.pt > 2.4) this.set(); },
       ring() { s.ph = 'out'; s.pt = 0; s.ringT = 0; s.kick = 1; for (const p of s.ppl) p.vx = 150 + rnd() * 50; say('CLANG!', 74, 86, '#fff6d0', 13); }, tap() { if (s.ph !== 'in') return 0; this.ring(); return 1; } },
     road: { start() { this.set(); }, set() { s.pt = 0; s.ph = 'in'; s.ringT = 9; s.hitT = 0; s.kick = 0; s.al = { v: 0, x: W * 0.38, t: 0 }; s.foe = [1, 2].map((v, i) => ({ v, x: W * 0.62 + i * 26 + 40, tx: W * 0.62 + i * 26, vx: 0, t: rnd(), down: -1 })); },
@@ -12645,7 +12670,7 @@ const RUI = (() => {
 STORY = (() => {
   const st = { busy: false, hand: false, bellLock: false, bellShow: false, noCard: false, actors: [], bellStage: null, tollTap: null };
   const el = id => document.getElementById(id), V = R.view;
-  let run = 0, tapRes = null, holdT = 0, holding = false, canSkip = true, tutT = 0, tutSaid = -1, queue = [], qT = 0, typing = null, cineTarget = 0, tw = [];
+  let run = 0, live = 0, tapRes = null, holdT = 0, holding = false, canSkip = true, tutT = 0, tutSaid = -1, queue = [], qT = 0, typing = null, cineTarget = 0, tw = [];
   const NAMES = { ilse: 'Captain Ilse Varga', anselm: 'Brother Anselm', gunnar: 'Old Gunnar', agathe: 'Agathe Rook', twins: 'Nell and Odo', mira: 'Mira' };
   class Skip extends Error {}
 
@@ -12660,10 +12685,11 @@ STORY = (() => {
     const tapped = await tapOr(id, text.length / 40 + 3); if (typing) { clearInterval(typing); typing = null; sp.textContent = text; if (tapped) await tapOr(id, 3); } box.style.display = 'none';
   }
   async function card(id, html, secs, cls) { alive(id); const c = el('tcard'); c.innerHTML = html; c.style.display = 'flex'; c.style.background = cls === 'clear' ? 'transparent' : '#000'; await tapOr(id, secs); c.style.display = 'none'; }
-  function tween(obj, key, to, secs) { tw.push({ obj, key, from: obj[key], to, t: 0, d: Math.max(0.01, secs) }); }
-  function begin(skippable) { run++; st.busy = true; canSkip = skippable !== false; cineTarget = 1; el('skip').style.display = canSkip ? 'block' : 'none'; return run; }
-  function finish() { st.busy = false; st.hand = false; st.bellShow = false; st.actors.length = 0; cineTarget = 0; G.paused = false; G.tscale = 1; el('cine').style.display = 'none'; el('tcard').style.display = 'none'; el('skip').style.display = 'none'; if (typing) { clearInterval(typing); typing = null; } tw.length = 0; V.tx = 0; V.ty = 0; V.zoom = 1; V.fade = 1; tapRes = null; UI.refresh(); }
-  async function play(sid, fn, o = {}) { if (st.busy) return; const id = begin(o.skip); if (o.pause !== false) G.paused = true; try { await fn(id); } catch (e) { if (!(e instanceof Skip)) console.error(e); } if (id === run || true) { S.scenes[sid] = 1; if (o.after) o.after(); if (id === run) finish(); } }
+  function tween(obj, key, to, secs) { for (let i = tw.length - 1; i >= 0; i--) if (tw[i].obj === obj && tw[i].key === key) tw.splice(i, 1);   /* the newest wins: a quick tap starts the next move before the last is done */
+    tw.push({ obj, key, from: obj[key], to, t: 0, d: Math.max(0.01, secs) }); }
+  function begin(skippable) { live = ++run; st.busy = true; canSkip = skippable !== false; cineTarget = 1; el('skip').style.display = canSkip ? 'block' : 'none'; return run; }
+  function finish() { st.busy = false; st.hand = false; st.bellShow = false; st.actors.length = 0; cineTarget = 0; G.paused = false; G.tscale = 1; el('cine').style.display = 'none'; el('tcard').style.display = 'none'; el('skip').style.display = 'none'; el('skip').querySelector('u').style.width = '0'; if (typing) { clearInterval(typing); typing = null; } tw.length = 0; V.tx = 0; V.ty = 0; V.zoom = 1; V.fade = 1; tapRes = null; UI.refresh(); }
+  async function play(sid, fn, o = {}) { if (st.busy) return; const id = begin(o.skip); if (o.pause !== false) G.paused = true; try { await fn(id); } catch (e) { if (!(e instanceof Skip)) console.error(e); } S.scenes[sid] = 1; if (id === live) finish(); if (o.after) o.after(); }   /* `live` is the scene on screen: a skip moves `run` on but not `live`, so a skipped scene still clears up after itself, and never after a newer one */
   function skipNow() { if (!st.busy || !canSkip) return; run++; tapRes = null; for (const p of Array.from(pending)) { clearTimeout(p.t); pending.delete(p); p.rej(new Skip()); } }
   function bindInput() {
     const stage = el('stage'); stage.addEventListener('pointerdown', () => { if (!st.busy) return; holding = true; holdT = 0; });
@@ -12674,8 +12700,8 @@ STORY = (() => {
   const SC = {
     longRoad: ['The Long Road', async id => {
       tween(V, 'ty', 60, 1.5); st.actors.push({ ws: 1, f: 'dbell', x: -50, y: 150, bias: 0.016 }); await say(id, 'anselm', 'Every daughter bell is a piece of Mercy.');
-      tween(V, 'ty', 0, 1.2); st.actors.length = 0; const tram = { f: 'tram', x: -2, y: 0, z: 3.4, unlit: 0.4 }; st.actors.push(tram); tween(tram, 'x', 22, 4.5); await wait(id, 2.2);
-      await say(id, 'anselm', 'Where she rings, we can stand.'); await card(id, 'The wall reaches the river now.', 2.4); await say(id, 'ilse', 'Nice view. Shame about the neighbours.', 2); }],
+      tween(V, 'ty', -26, 1.2); st.actors.length = 0; const tram = { car: 1, x: -2, z: DSC.HOME.z, get turn() { return -this.x * CFG.STORY.NIGHTS.tram.wheel; } }; st.actors.push(tram); tween(tram, 'x', 26, 4.5); await wait(id, 4);
+      await say(id, 'anselm', 'Where she rings, we can stand.'); await card(id, 'The wall reaches the river now.', 2.4); tween(V, 'ty', 0, 1.6); await say(id, 'ilse', 'Nice view. Shame about the neighbours.', 2); }],
     arr1: ['Arrival: Millrace', async id => { tween(V, 'tx', 60, 2); await wait(id, 1.6); await say(id, 'ilse', "They've learned to row. Wonderful.", 1); tween(V, 'tx', 0, 1); await wait(id, 0.8); }],
     arr2: ['Arrival: Greywatch Quarry', async id => { tween(V, 'tx', 50, 2); await wait(id, 1.6); await say(id, 'gunnar', 'I learned my trade here. Mind the dust.'); tween(V, 'tx', 0, 1); await wait(id, 0.8); }],
     in_scarecrow: ['Saint Scarecrow rises', async id => { tween(V, 'tx', 80, 1.2); await wait(id, 1.3); UI.banner('SAINT SCARECROW', 'Choir of Barley Reach', 3); await say(id, 'ilse', 'Fire. Lots of it.', 1); tween(V, 'tx', 0, 0.8); await wait(id, 0.6); }],
@@ -12832,6 +12858,7 @@ const THEATER = (() => {
   let rest = null;
   function tap() { SND.unlock(); if (rest && rest.to) { if (t < rest.to) { rest.to = Math.min(rest.max, Math.max(rest.to, t + CFG.STORY.hands.restGap)); return; } rest = null; } if (tapRes) tapRes(); else if (hands) hands = Math.min(3, hands + 1); }
   /* while the hands are at work a stray thumb on Skip only asks; a second press skips */
+  let live = false, downAt = false;      /* while the player knocks, a touch counts as the finger lands, not as it lifts */
   let sure = 0, asked = 0;      /* a drumming thumb is not an answer: the second press counts only after `sureGap` without one */
   const unsure = () => { sure = 0; const b = $('thskip'); b.innerHTML = 'Skip &#9654;&#9654;'; b.classList.remove('ask'); };
   function skipAll() { if (skip) return; skip = true; for (const w of tweens.splice(0)) { w.obj[w.key] = w.to; w.res(); } for (const tm of timers.splice(0)) tm.res(); for (const a of actors) if (a.arrive) { a.x = a.tx; const f = a.arrive; a.arrive = null; f(); } if (tapRes) tapRes(); $('thskip').style.display = 'none'; }
@@ -12949,8 +12976,8 @@ const THEATER = (() => {
   /* props a scene can stand in front of its cast (T.thing) */
   const PROPS = {
     sacks: () => prop('th_sacks', 40, 22, (S, M) => { for (const [sx, sy] of [[2, 12], [16, 12], [28, 13], [9, 3], [22, 4]]) { S.ball(sx + 5, sy + 4, 6, 4.4, M.flour, 2); S.p(sx + 5, sy - 1, M.rope); S.p(sx + 4, sy, M.rope); S.p(sx + 6, sy, M.rope); } S.speckle(M.flour, 0.06, -1, mulberry(5)); }),
-    hatch: () => prop('th_hatch', 38, 16, (S, M) => { S.poly([[0, 15], [5, 2], [33, 2], [37, 15]], M.stoneD); S.poly([[3, 14], [7, 4], [31, 4], [34, 14]], M.wood); for (let x = 10; x < 31; x += 6) S.line(x, 4, x - 1, 14, M.woodD); S.rect(5, 2, 28, 1, M.stone); S.rect(11, 9, 3, 2, M.iron);
-      S.rect(23, 6, 3, 1, M.white); S.rect(22, 7, 5, 3, M.white); S.rect(21, 10, 7, 1, M.white); S.p(24, 12, M.white); S.p(24, 5, M.white); }),
+    hatch: () => prop('th_hatch', 38, 16, (S, M) => { S.poly([[0, 15], [5, 2], [33, 2], [37, 15]], M.stoneD); S.poly([[3, 14], [7, 4], [31, 4], [34, 14]], M.wood); for (let x = 10; x < 31; x += 6) S.line(x, 4, x - 1, 14, M.woodD); S.rect(5, 2, 28, 1, M.stone); S.rect(9, 11, 3, 2, M.iron);
+      S.p(19, 4, M.white); S.rect(18, 5, 3, 1, M.white); for (const [d, y] of [[2, 6], [2, 7], [3, 8]]) { S.p(19 - d, y, M.white); S.p(19 + d, y, M.white); } S.rect(15, 9, 9, 1, M.white); S.p(19, 11, M.white); }),
     sbell: () => prop('th_sbell', 12, 14, (S, M) => { S.rect(0, 0, 9, 2, M.wood); S.rect(7, 2, 1, 3, M.iron); S.poly([[5, 5], [10, 5], [11, 10], [4, 10]], M.gold); S.rect(3, 10, 9, 1, M.bronze); S.p(7, 11, M.bronze); S.p(6, 6, M.gold, 1); }),
     band: () => prop('th_band', 44, 5, (S, M) => { S.rect(0, 0, 44, 5, M.bronze); S.rect(0, 0, 44, 1, M.gold); S.rect(0, 4, 44, 1, M.bronze, -2); for (let x = 3; x < 44; x += 8) S.rect(x, 2, 2, 2, M.gold, 1); }),
     /* Chapter Two */
@@ -13021,6 +13048,22 @@ const THEATER = (() => {
     ice: (o = {}) => { const w = o.w || 430, R0 = river(Object.assign({ time: 'snow', ground: 'snow', still: true, motes: 'snow', far: [['oak1_s', 60], ['reeds0', 130], ['oak0_s', 350]] }, o)), c = R0.layers[3][0].getContext('2d'), f = sp('rv_mid'), A = AMB[o.time || 'snow'];
       for (let x = 0; x < w; x += 256) c.drawImage(f.c, 0, 8, 256, GY - 84, x, 85, 256, GY - 84); c.fillStyle = '#f4f8ff'; for (let x = 0; x < w; x++) { const h = 1 + Math.round(vnoise(x / 11, 2, 61) * 4); c.fillRect(x, GY - h, 1, h + 1); } for (const [n, px, q] of o.props || []) put(c, n, px, GY + 1, q || {}); return Object.assign(R0, { amb: A }); },
     /* the eel man's door, close enough to touch */
+    /* the Hales' cellar hatch, close to: the low field wall behind it, grass, earth trodden bare, a stone kerb round a dark hole. The leaf itself belongs to the scene */
+    cellar: () => { const w = 340, [L3, x3] = mk(w, H), bk = prop('th_cellar', w, H, (S, M) => {
+        const bare = (x, y) => Math.abs(x - 170) / 170 + (vnoise(x / 17, y / 7, 51) - 0.5) * 0.34 + (hash2(x, y, 52) - 0.5) * 0.1 - (y - 24) * 0.0012 < 0.66;
+        for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) { const n = vnoise(x / 30, y / 11, 51) * 0.7 + vnoise(x / 9, y / 4, 57) * 0.3, h = hash2(x, y, 55), e = (n - 0.5) * 7 + (h - 0.5) * 0.9; if (bare(x, y)) S.p(x, y, M.brown, (e > 1 ? 1 : e < -1 ? -1 : 0) - (bare(x, y - 2) ? 0 : 1)); else S.p(x, y, M.turf, (e > 1.1 ? 1 : e < -1.1 ? -1 : 0) + (h > 0.9 ? 1 : h < 0.08 ? -1 : 0)); }
+        for (let i = 0; i < 90; i++) { const x = hash2(i, 6, 53) * w | 0, y = 32 + (hash2(i, 7, 53) * (H - 36) | 0), r = hash2(i, 8, 53) > 0.75 ? 3 : 2; S.rect(x, y, r, 1, M.stone, -1); S.rect(x, y + 1, r, 1, M.brown, -2); }
+        for (let i = 0; i < 70; i++) { const x = hash2(i, 1, 53) * w, y = 30 + hash2(i, 2, 53) * (H - 32), l = 3 + hash2(i, 3, 53) * 6, a = hash2(i, 4, 53) * 3; S.line(x, y, x + Math.cos(a) * l, y + Math.sin(a) * l * 0.5, hash2(i, 5, 53) > 0.5 ? M.straw : M.strawD, 0); }
+        for (let i = 0; i < 210; i++) { const x = Math.round(hash2(i, 1, 59) * w), y = 31 + Math.round(hash2(i, 2, 59) * 106); if (bare(x, y)) continue; const t = 1 + Math.round(hash2(i, 3, 59) * 2); for (let b = -t; b <= t; b++) S.line(x + b, y, x + Math.round(b * 1.5), y - 2 - ((b * b * 7 + i) % 4), M.turf, b > 0 ? 1 : 2); S.rect(x - t, y + 1, t * 2 + 1, 1, M.turf, -2); }
+        /* the wall: round field stones laid dry, three courses, grass on top of it and in its foot */
+        S.rect(0, 0, w, 27, M.stoneD, -3); for (let x = 0; x < w; x++) { const t = 3 + Math.round(vnoise(x / 11, 1, 60) * 3); for (let y = 0; y < t; y++) S.p(x, y, M.turf, y === t - 1 ? -2 : hash2(x, y, 60) > 0.7 ? 1 : -1); }
+        [[21, 5.4], [14, 4.8], [7, 4.2]].forEach(([y, r], k) => { let x = -6 + k * 5, i = 0; while (x < w) { const l = 8 + hash2(i, k, 54) * 12, q = hash2(i, k, 56); S.ball(x + l / 2, y + (q - 0.5) * 1.4, l / 2 - 0.4, r - (q > 0.7 ? 0.8 : 0), q < 0.22 ? M.stoneD : q > 0.9 ? M.stoneW : M.stone, 2); if (q > 0.55 && q < 0.7) S.rect(x + l * 0.3, y - 1, 3, 1, M.leaf, -2); x += l; i++; } });
+        for (let x = 0; x < w; x++) { const d = 24 + Math.round(vnoise(x / 9, 3, 55) * 3); for (let y = d; y < d + 3; y++) S.p(x, y, M.brown, -2); }
+        /* the kerb: stones laid round the hole, worn in the middle of the near one by every boot that ever went down */
+        const hw = y => 57 + (y - 24) * 0.26; for (let y = 24; y < 138; y++) { const a = Math.round(hw(y)); for (let x = 170 - a - 9; x <= 170 + a + 9; x++) S.p(x, y, M.stoneD, x < 170 - a - 7 ? 1 : x > 170 + a + 6 ? -2 : ((y + (x < 170 ? 0 : 9)) % 23 < 1 ? -2 : (y + (x < 170 ? 0 : 9)) % 23 < 2 ? 1 : hash2(x, y, 56) > 0.9 ? -1 : 0)); }
+        for (let x = 76; x < 264; x++) { const j = (x - 76) % 38; for (let y = 129; y < 139; y++) S.p(x, y, M.stone, j === 0 ? -2 : y < 131 ? 1 : y > 136 ? -2 : hash2(x, y, 58) > 0.88 ? -1 : 0); }
+        for (let y = 26; y < 130; y++) { const a = Math.round(hw(y) - 2); S.rect(170 - a, y, a * 2, 1, M.black); } }, { outline: false });
+      x3.drawImage(bk.c, 0, 0); return { w, layers: [[L3, 1]], amb: [232, 202, 200], motes: 'dust', lights: [] }; },
     door: (o = {}) => { const w = 340, [L3, x3] = mk(w, H), bk = prop('th_hutwall', w, H, (S, M) => { for (let x = 0; x < w; x += 17) { S.rect(x, 0, 17, H, M.navy); S.rect(x, 0, 1, H, M.navy, 1); S.rect(x + 15, 0, 2, H, M.navyD, -2); for (let y = 0; y < H; y++) for (let k = 2; k < 15; k++) { const n = vnoise((x + k) / 2.2, y / 26, 7 + x); if (n > 0.66) S.p(x + k, y, M.navyD, 1); else if (n < 0.3) S.p(x + k, y, M.navyD, 0); } for (const y of [25, 96]) S.p(x + 7, y, M.grey, 1); }
         S.rect(116, 14, 108, 104, M.woodD); S.rect(116, 14, 108, 2, M.wood, 1); S.rect(116, 14, 2, 104, M.wood); S.rect(122, 20, 96, 98, M.black);
         for (let x = 0; x < w; x++) { const d = 9 + Math.round(vnoise(x / 13, 2, 62) * 6); for (let y = 0; y < d; y++) S.p(x, y, M.snow, y > d - 3 ? -2 : y > d - 5 ? -1 : 1); if (x % 23 === 9) { const l = 6 + (x * 7) % 11; for (let y = 0; y < l; y++) { S.p(x, d + y, M.iceP || M.glass, 1); if (y < l * 0.6) S.p(x + 1, d + y, M.iceP || M.glass, -1); } } }
@@ -13227,7 +13270,8 @@ const THEATER = (() => {
     if (root) return; root = document.createElement('div'); root.id = 'theater';
     root.innerHTML = '<div id="thtitle"></div><div id="thstage"><canvas id="thcv"></canvas><div id="thcard"></div><div id="thhand"></div></div><div id="thbox"><img id="thport" alt=""><b id="thname"></b><span id="thtext"></span><i id="thmore">&#9660;</i></div><button id="thskip">Skip &#9654;&#9654;</button><div id="thletter"><div class="sheet"><small></small><div class="lines"></div><em>Tap to fold the letter</em></div></div><div id="thchoice"></div>';
     $('app').appendChild(root); cv = $('thcv'); cx = cv.getContext('2d'); const l = mk(8, 8); lcv = l[0]; lx = l[1];
-    root.addEventListener('pointerup', e => { if (e.target.closest('#thskip')) { if ((hands || rest && (!rest.to || t < rest.to)) && !(sure > t && t - asked >= CFG.STORY.hands.sureGap)) { asked = t; sure = t + CFG.STORY.hands.sure; $('thskip').textContent = 'Skip the scene?'; $('thskip').classList.add('ask'); } else skipAll(); return; } if (e.target.closest('#thchoice')) return; tap(); });
+    root.addEventListener('pointerdown', e => { downAt = live && !e.target.closest('#thskip'); if (downAt) tap(); });
+    root.addEventListener('pointerup', e => { if ((live || downAt) && !e.target.closest('#thskip')) { downAt = false; return; } if (e.target.closest('#thskip')) { if ((hands || rest && (!rest.to || t < rest.to)) && !(sure > t && t - asked >= CFG.STORY.hands.sureGap)) { asked = t; sure = t + CFG.STORY.hands.sure; $('thskip').textContent = 'Skip the scene?'; $('thskip').classList.add('ask'); } else skipAll(); return; } if (e.target.closest('#thchoice')) return; tap(); });
     window.addEventListener('resize', fit);
   }
   function fit() {
@@ -13248,13 +13292,25 @@ const THEATER = (() => {
     timers.push({ t: 0.3, res() { if (sayN === mine) boxOff(); } });   /* nobody spoke next: put the box away */
   }
   async function card(html, secs, clear) { if (skip) return; rest = null; boxOff(); const c = $('thcard'); c.innerHTML = html; c.className = clear ? 'clear' : ''; c.style.display = 'flex'; await tapOr(secs || 3); c.style.display = 'none'; }
+  /* the ring that shows where to put the finger */
+  const mark = o => actor(null, { z: 90, glow: true, draw: (c, X, Y, tt) => { if (o.busy || !o.at) return; const [px, py] = o.at(), k = (tt * 1.3) % 1, x0 = Math.round(px - cam.x); for (const [r, a] of [[7 + k * 8, 1 - k], [7, 1]]) { c.globalAlpha = Math.round(a * 4) / 4; for (let i = 0; i < 28; i++) { const q = i / 28 * TAU; c.fillStyle = '#16131c'; c.fillRect(Math.round(x0 + Math.cos(q) * r), Math.round(py + sin(q) * r) + 1, 2, 1); c.fillStyle = '#ffe28a'; c.fillRect(Math.round(x0 + Math.cos(q) * r), Math.round(py + sin(q) * r), 2, 1); } } c.globalAlpha = 1; } });
   /* a job the player does by hand: o.n taps, and o.hit(i) plays each one. It cannot go wrong. The ring shows where;
      a player who only watches is not kept waiting, the cast finishes the job for them. Times in CFG.STORY.hands */
   async function work(o) {
     if (skip) return; boxOff(); const C = CFG.STORY.hands, el = $('thhand'); await wait(0.3); if (skip) return; hands = 1; let idle = watcher; el.innerHTML = o.text; el.style.display = 'block';
-    const ring = actor(null, { z: 90, glow: true, draw: (c, X, Y, tt) => { if (o.busy || !o.at) return; const [px, py] = o.at(), k = (tt * 1.3) % 1, x0 = Math.round(px - cam.x); for (const [r, a] of [[7 + k * 8, 1 - k], [7, 1]]) { c.globalAlpha = Math.round(a * 4) / 4; for (let i = 0; i < 28; i++) { const q = i / 28 * TAU; c.fillStyle = '#16131c'; c.fillRect(Math.round(x0 + Math.cos(q) * r), Math.round(py + sin(q) * r) + 1, 2, 1); c.fillStyle = '#ffe28a'; c.fillRect(Math.round(x0 + Math.cos(q) * r), Math.round(py + sin(q) * r), 2, 1); } } c.globalAlpha = 1; } });
+    const ring = mark(o);
     for (let i = 0; i < o.n && !skip; i++) { if (hands > 1) hands--; else { const did = await tapOr(idle ? (i ? C.next : C.again) : C.wait); if (skip) break; idle = !did; } if (i >= C.tell || i === o.n - 1) el.style.display = 'none'; o.busy = 1; await o.hit(i); o.busy = 0; }
     watcher = idle; hands = 0; rest = {}; unsure(); el.style.display = 'none'; ring.vis = false;
+  }
+  /* the player knocks, in their own time: o.hit(i) answers every touch at once, as the finger lands. It is over when they pause.
+     Gives the gaps in seconds, or null when nobody knocked and the cast did. Times in CFG.STORY.hands.knock */
+  async function knocks(o) {
+    if (skip) return null; boxOff(); const C = CFG.STORY.hands.knock, el = $('thhand'), at = []; await wait(0.2); if (skip) return null; el.innerHTML = o.text; el.style.display = 'block'; const ring = mark(o); hands = 1; live = true;
+    let did = await tapOr(C.wait), mine = did && !skip; el.style.display = 'none'; if (!mine) ring.vis = false;
+    /* the ring stays for a second knock: one alone has no rhythm */
+    if (mine) { do { at.push(t); o.hit(at.length - 1); if (at.length > 1) ring.vis = false; if (at.length >= C.max) break; did = await tapOr(at.length > 1 ? C.hush : C.second); } while (did && !skip); ring.vis = false; }
+    live = false; if (!mine) for (let i = 0; i <= C.own.length && !skip; i++) { o.hit(i); await wait(C.own[i] || 0.7); }
+    hands = 0; rest = {}; if (skip || !mine) return null; return at.slice(1).map((q, i) => Math.max(C.least, q - at[i]));
   }
   /* a letter is never skipped silently: it is filed, and the Journal keeps it */
   async function letter(id) {
@@ -13272,12 +13328,12 @@ const THEATER = (() => {
 
   /* play one scene script from start to end */
   async function play(fn) {
-    if (on) return false; build(); on = true; skip = false; t = 0; timers = []; tweens = []; tapRes = null; watcher = false; rest = null; unsure(); fade.a = 0; flashA = 0; shakeT = 0; root.style.display = 'flex'; $('thskip').style.display = 'block'; boxOff(); hands = 0; $('thcard').style.display = $('thhand').style.display = 'none'; fit();
+    if (on) return false; build(); on = true; skip = false; t = 0; timers = []; tweens = []; tapRes = null; watcher = false; live = false; rest = null; unsure(); fade.a = 0; flashA = 0; shakeT = 0; root.style.display = 'flex'; $('thskip').style.display = 'block'; boxOff(); hands = 0; $('thcard').style.display = $('thhand').style.display = 'none'; fit();
     const paused = G.paused; G.paused = true; STORY.busy = true; UI.refresh();
     try { await fn(API); } catch (e) { console.error(e); }
     on = false; world = null; actors = []; timers = []; tweens = []; hook = null; root.style.display = 'none'; $('thletter').style.display = 'none'; $('thchoice').style.display = 'none'; G.paused = paused; STORY.busy = false; UI.refresh(); Store.save(); return true;
   }
-  const API = { set: setWorld, actor, say, work, card, letter, choice, wait, tween, GY, H,
+  const API = { set: setWorld, actor, say, work, knocks, card, letter, choice, wait, tween, GY, H,
     get W() { return W; }, get eye() { return cam.x; }, get t() { return t; }, get skipping() { return skip; },
     cam(x, secs) { cam.follow = null; const to = clamp(x - W / 2, 0, Math.max(0, world.w - W)); if (skip || !secs) { cam.x = cam.to = to; return Promise.resolve(); } cam.to = to; return wait(secs); },
     follow(a) { cam.follow = a; }, fade(to, secs) { return tween(fade, 'a', to, secs === undefined ? 0.8 : secs); }, flash(a) { if (!skip) flashA = a || 0.8; }, shake(s) { if (!skip) shakeT = s || 0.3; },
@@ -13308,6 +13364,59 @@ const SCENES = (() => {
   const sleeper = (T, x, flip, k) => T.actor(null, { anim: 'bsl_' + (k || 'drifter') + '0_w', fps: 4, x, flip, shadow: false });
   const ring = async (T, a, f, secs) => { a.ring = true; T.snd('note', f, 0.14, 1.6); await T.wait(secs || 1.1); a.ring = false; };
 
+  /* the Warden's own arm in a close-up: the green coat and a leather cuff, from the hand at (x0, y0) back to (x1, y1) */
+  const sleeve = (c, x0, y0, x1, y1) => { const n = Math.round(Math.hypot(x1 - x0, y1 - y0) / 2), nx = -(y1 - y0) / (n * 2), ny = (x1 - x0) / (n * 2); for (const [w, col, o] of [[9, '#141a1c', 0], [7.4, '#2f4a42', 0], [5, '#4d6e62', -1.6], [2, '#6f9384', -3.4]]) { c.fillStyle = col; for (let i = 0; i <= n; i++) { const k = i / n, r = w * (0.8 + k * 0.7), x = x0 + (x1 - x0) * k + nx * o, y = y0 + (y1 - y0) * k + ny * o; c.fillRect(Math.round(x - r), Math.round(y - r), Math.round(r * 2), Math.round(r * 2)); } } const L = n * 2, ux = (x1 - x0) / L, uy = (y1 - y0) / L; for (let d = 3; d < 17; d++) for (let e = -10; e <= 10; e++) { const lip = d < 6 || d > 14; if (Math.abs(e) > (lip ? 10 : 9)) continue; c.fillStyle = Math.abs(e) > (lip ? 9 : 8) || d === 3 || d === 16 ? '#140f1e' : lip ? '#a86c42' : e < -4 ? '#a86c42' : e > 5 ? '#54301c' : '#7a4a2c'; c.fillRect(Math.round(x0 + ux * d - uy * e), Math.round(y0 + uy * d + ux * e), 2, 2); } };
+  /* ---- hands: a knock on the Hales' cellar, in the player's own time, and the same knock back from below ----
+     The leaf is six planks with gaps between them: whoever comes up the steps with a lamp shows through them. */
+  async function hatch(T) {
+    const P = Math.round, KN = CFG.STORY.hands.knock, LX = 170, LY = 28, LH = 100, hw = y => 53 + y * 0.26, gapX = (y, i) => LX + (i / 3 - 1) * hw(y);      // y from the leaf's top edge
+    const leaf = T.prop('th_leaf6', 164, LH + 2, (Q, M) => {
+      for (let y = 0; y < LH; y++) { const h = hw(y), pw = h / 3; for (let x = P(82 - h); x <= 82 + h; x++) { const u = (x - 82) / h, q = clamp((u + 1) * 3, 0, 5.999), i = Math.floor(q), f = (q - i) * pw; if (i > 0 && f < 1) continue; const g = vnoise(i * 9 + f / 2.4, y / 17, 61), k = vnoise(i * 5 + f / 1.1, y / 6, 62); Q.p(x, y, M.wood, y < 2 ? 1 : f < 2 ? 1 : pw - f < 1.6 ? -2 : (g > 0.66 ? 1 : g < 0.34 ? -1 : 0) + (k > 0.82 ? -1 : 0)); } }
+      for (const [i, y, r] of [[0, 58, 2], [2, 74, 3], [4, 40, 2], [5, 82, 3]]) { const x = P(82 + ((i + 0.5) / 3 - 1) * hw(y)); Q.ell(x, y, r + 1, r, M.woodD); Q.p(x, y, M.woodD, -2); }
+      for (const y of [8, 90]) for (let i = 0; i < 6; i++) for (const s of [0.3, 0.72]) { const x = P(82 + ((i + s) / 3 - 1) * hw(y)); Q.rect(x, y, 2, 2, M.iron, 1); }
+      /* two straps from the hinges, and the ring to lift it by */
+      for (const s of [-1, 1]) for (let y = 0; y < 34; y++) { const x = P(82 + s * 0.5 * hw(y)), w = y > 28 ? 34 - y : 6; Q.rect(x - (w >> 1), y, w, 1, M.iron, y > 31 ? -1 : 0); Q.p(x - (w >> 1), y, M.iron, 2); if (y % 11 === 5) Q.rect(x - 1, y, 2, 2, M.grey, 1); }
+      for (let a = 0; a < 40; a++) { const q = a / 40 * TAU, x = 49 + Math.cos(q) * 7, y = 82 + Math.sin(q) * 6; Q.rect(P(x), P(y), 2, 2, M.iron, y < 81 ? 2 : 0); } Q.rect(46, 73, 7, 4, M.iron, 1);
+      /* the bell in chalk: Agathe's hand, one quick line, gone over twice */
+      const C = [[70, 46], [74, 40], [75, 26], [79, 20], [86, 19], [91, 24], [93, 38], [98, 45]], ch = (x0, y0, x1, y1, s) => { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; for (const [dx, dy] of [[0, 0], [1, 0], [0, 1]]) { const X = P(x + dx), Y = P(y + dy); if (Q.get(X, Y) && hash2(X, Y, s) > (dx || dy ? 0.42 : 0.08)) Q.p(X, Y, M.chalk); } } };
+      for (let i = 0; i < C.length - 1; i++) { ch(...C[i], ...C[i + 1], 3); if (i % 2) ch(C[i][0] + 1, C[i][1] + 1, C[i + 1][0] + 1, C[i + 1][1], 4); } ch(67, 47, 101, 46, 5); ch(68, 49, 99, 48, 6); ch(82, 18, 81, 13, 7); ch(81, 13, 85, 12, 7); ch(85, 12, 85, 18, 7); ch(82, 50, 82, 54, 8); ch(85, 50, 86, 54, 8); ch(82, 54, 86, 55, 8); for (let i = 0; i < 26; i++) { const x = 66 + P(hash2(i, 1, 9) * 36), y = 50 + P(hash2(i, 2, 9) * 14); if (Q.get(x, y)) Q.p(x, y, M.chalk); } }, { outline: false });
+    /* a gloved right fist seen over the Warden's shoulder: the back of the hand, four fingers folded away at the front of it, the thumb laid along the side.
+       Painted along the arm: a = towards the wood, b = across the knuckles. Light from the upper left */
+    /* drawn twice: knuckles on the wood, and drawn back at the wrist (`up`), a little nearer to us, the fingers showing below the knuckles */
+    const hands = [0, 1].map(up => T.prop('th_knuck' + up, 44, 44, (Q, M) => { const D = [-0.64, -0.768], N = [0.768, -0.64], set = (x, y, q) => Q.p(x, y, M.leather, clamp(q + 1, -3, 3));
+      const each = fn => { for (let y = 0; y < 44; y++) for (let x = 0; x < 44; x++) { const u = x - 22, v = y - 22, g = up ? 0.9 : 1, a = u * D[0] + v * D[1], q = fn(up ? (a < 5 ? 5 + (a - 5) * 1.22 : a * g + 0.5) : a, (u * N[0] + v * N[1]) * g); if (q !== undefined) set(x, y, q); } };
+      each((a, b) => { const k = clamp((a + 13) / 14, 0, 1), hw = 7.5 + k * 4, bb = b - 0.5; if (a < -15 || a > 5 || Math.abs(bb) > hw) return; let q = bb < -hw * 0.45 ? 1 : bb > hw * 0.5 ? -1 : 0; if (a > -1 && a < 3) q++; for (const t of [-6, -1.6, 2.8]) if (a > -7 && a < 2 && Math.abs(b - t * (0.6 + k * 0.4)) < 0.6) q--; if (a < -11) q = a < -13 ? -2 : 0; return Math.abs(bb) > hw - 1.1 ? (bb < 0 ? 0 : -2) : q; });
+      const FG = [[-8.6, 6.6, 3.1], [-3, 8.4, 3.3], [2.8, 8.2, 3.3], [8.2, 6.2, 2.9]];
+      if (up) for (const [fb, fa, r] of FG) each((a, b) => { const u = (b - fb) / (r - 0.2), w = (a - fa - 3.2) / 3.2, d = Math.pow(Math.abs(u), 2.6) + Math.pow(Math.abs(w), 2.6); if (d <= 1) return Math.abs(u) > 0.7 ? -3 : w > 0.1 ? -2 : -1; });
+      FG.forEach(([fb, fa, r]) => each((a, b) => { const u = (b - fb) / r, w = (a - fa) / (a > fa ? 3.6 : 5.2), d = Math.pow(Math.abs(u), 2.6) + Math.pow(Math.abs(w), 2.6); if (d > 1) return; if (d > 0.72 && (u > 0.2 || w > 0.3)) return -3; return (w > 0.45 ? -1 : w > -0.25 ? 2 : w > -0.6 ? 1 : 0) - (u > 0.5 ? 2 : 0); }));
+      each((a, b) => { const tb = b + 10.8 + (a - 4) * 0.2, ta = a + 1.5, w = 2.9 - Math.max(0, Math.abs(ta) - 5.5) * 0.55; if (Math.abs(ta) < 9.5 && Math.abs(tb) < w) return tb > w - 1.2 ? -3 : tb > 0.5 ? 0 : ta > 3 && ta < 6.5 && tb < 0.2 ? 3 : tb < -w + 1 ? 0 : 1; }); }));
+    T.set('cellar'); const TX = 192, TY = 96, hand = { out: 1, up: 0, t0: -9 }, lamp = { k: 0, x: 150, bolt: 0 }, bits = [], jolt = { t0: -9, up: 0 }; let last = 0;
+    const down = () => { const d = T.t - hand.t0; return d < 0.04 ? 1 : d < 0.16 ? Math.pow(1 - (d - 0.04) / 0.12, 2) : 0; };      // 1 = knuckles on the wood
+    const lift = () => { const d = T.t - jolt.t0; return d > 0.13 ? -lamp.bolt : jolt.up ? (d < 0.05 ? -2 : -1) : d < 0.05 ? 1 : 0; };
+    T.actor(null, { z: 1, draw: (c, X, Y, t) => { const o = P(T.eye), dt = clamp(t - last, 0, 0.05); last = t; c.drawImage(leaf.c, LX - 82 - o, LY + lift()); c.fillStyle = 'rgba(12,6,14,.5)'; { const a = P(hw(LH)); c.fillRect(LX - a - o, LY + LH + lift(), a * 2, 3); }
+      for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.t += dt; b.vy += b.g * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.t > b.l) { bits.splice(i, 1); continue; } if (b.t > b.l * 0.7 && (i + Math.floor(t * 14)) % 2) continue; c.fillStyle = b.c; c.fillRect(P(b.x - o), P(b.y), b.s, b.s); } } });
+    /* light through the gaps, darker where somebody stands in it */
+    const LC = ['#55300f', '#a85c1c', '#f09c2c', '#ffe45c', '#ffffb0'];      // brighter than they look: the scene's own tint takes some away
+    T.actor(null, { z: 2, draw: (c, X, Y, t) => { const o = P(T.eye), dy = lift(), near = T.t - jolt.t0 < 0.12 && jolt.up; if (lamp.k <= 0.02) return;
+      for (let i = 1; i < 6; i++) for (let y = 3; y < LH - 1; y++) { const x = gapX(y, i), d = Math.abs(x - lamp.x) / 26 + Math.abs(y - 62) / 90, n = hash2(i, y >> 1, Math.floor(t * 8)); let q = lamp.k * (near ? 0.3 : d < 0.5 ? 0.42 : 1.02 - Math.max(0, y < 24 ? (24 - y) / 30 : 0)) + (n - 0.5) * 0.16; if (hash2(i, y >> 2, 4) < 0.12) q -= 0.25; const j = Math.floor(clamp(q, 0, 0.999) * 6) - 1; if (j < 0) continue; c.fillStyle = LC[Math.min(4, j)]; c.fillRect(P(x) - o, LY + dy + y, 1, 1); }
+      if (lamp.bolt) { const a = P(hw(LH)) - 2; for (let x = -a; x < a; x += 2) { c.fillStyle = LC[Math.abs(x + LX - lamp.x) < 20 ? 1 : 3 + (hash2(x, Math.floor(t * 8), 2) > 0.7 ? 1 : 0)]; c.fillRect(LX + x - o, LY + LH - 1, 2, 2); } } } });
+    T.actor(null, { z: 3, draw: (c, X, Y, t) => { if (hand.out >= 1) return; const o = P(T.eye), k = down(), up = 1 - k, br = k ? 0 : Math.round(Math.sin(t * 1.9)), hx = TX - o + up * 15 + hand.out * 74, hy = TY + up * 17 + br + hand.out * 66;
+      c.fillStyle = 'rgba(18,8,16,.42)'; { const sx = TX - o + 2 + up * 7 + hand.out * 74, sy = TY + 7 + up * 15 + hand.out * 66, r = 11 - P(up * 2); for (let y = -r; y <= r; y += 2) { const w = P(Math.sqrt(r * r - y * y) * 1.15); c.fillRect(P(sx) - w, P(sy) + (y >> 1), w * 2, 1); } }
+      if (T.t - hand.t0 < 0.03) { c.globalAlpha = 0.4; c.drawImage(hands[1].c, P(hx) - 10, P(hy) - 7); c.globalAlpha = 1; }
+      sleeve(c, hx + 15, hy + 18, TX - o + 88 + hand.out * 74, 190); const im = hands[k < 0.7 ? 1 : 0].c; c.drawImage(im, P(hx) - 17, P(hy) - 15); } });
+    const puff = (n, x, y, sx, vy, g, l, col, two, vx = 0) => { for (let i = 0; i < n; i++) bits.push({ x: x + (Math.random() - 0.5) * sx, y: y + (Math.random() - 0.5) * 6, vx: vx * (0.4 + Math.random() * 0.9) + (Math.random() - 0.5) * 22, vy: vy * (0.4 + Math.random() * 0.8), g, t: 0, l: l * (0.6 + Math.random() * 0.6), c: col[i % col.length], s: two && i % 3 === 0 ? 2 : 1 }); };
+    const hit = i => { hand.t0 = T.t; jolt.t0 = T.t; jolt.up = 0; T.snd('wood', 0, (i % 3) - 1); puff(9, LX + 2, LY + 50, 34, 10, 46, 1.1, ['#f4f0e2', '#d8d2c0'], 1); puff(8, TX - 11, TY + 4, 5, 14, 60, 0.42, ['#fff2d4', '#ecd0a0'], 1, -95); puff(6, TX + 6, TY - 9, 5, -40, 190, 0.42, ['#fff2d4', '#ecd0a0'], 1, 66); };
+    const back = i => { jolt.t0 = T.t; jolt.up = 1; lamp.x = 160 + (i % 2) * 5; T.snd('wood', 1, (i % 3) - 1); for (let g = 1; g < 6; g++) puff(g > 1 && g < 5 ? 5 : 2, gapX(58, g), LY + 58, 3, -34, 34, 0.9, ['#d8b888', '#b89058', '#ffe2a8']); };
+
+    T.cam(LX); await T.fade(1, 0.25); await T.say(null, 'On the cellar door: a bell, drawn in chalk.');
+    await T.tween(hand, 'out', 0, 0.36, 'out');
+    const mine = await T.knocks({ text: 'Tap to knock', at: () => [TX, TY], hit, get busy() { return T.t - hand.t0 < 0.22; } }); if (mine && (mine.length || !Array.isArray(S.story.knock))) S.story.knock = mine.map(g => Math.round(g * 1000)); if (T.skipping) return;
+    /* nothing. The hand stays up; then a light comes to the crack */
+    T.tween(hand, 'out', 0.2, KN.still); await T.wait(KN.still * 0.45); T.tween(lamp, 'x', 162, 0.5, 'out'); await T.tween(lamp, 'k', 0.8, KN.still * 0.55); await T.wait(0.15);
+    const gaps = mine || KN.own; for (let i = 0; i <= gaps.length && !T.skipping; i++) { back(i); if (!i) T.tween(hand, 'out', 1, 0.3, 'out'); await T.wait(gaps[i] || 0.55); }
+    T.snd('bolt'); await T.wait(0.27); lamp.bolt = 2; puff(14, LX, LY + LH - 1, 120, 12, 40, 0.8, ['#d8b888', '#b89058']); lamp.k = 1;
+    await T.say(null, 'The same knock, from below.');
+  }
   return {
     /* ---- 1. the wall at dusk: one lantern hook is empty ---- */
     async hook(T, o) {
@@ -13336,13 +13445,13 @@ const SCENES = (() => {
 
     /* ---- 2. Hollow Farmstead: the Hales in the cellar, and the first choice ---- */
     async farm(T, o) {
-      title(T, 'farm'); T.set('farm', { time: 'eve' }); T.thing('hatch', 126, { z: 2 });
-      const you = T.actor('you', { x: 8, z: 5 }), bram = T.actor('bram', { x: 120, z: 1, y: -40, clip: 0, dir: -1, vis: false, pose: { hold: 'fork', aF: 'point' } }),
+      title(T, 'farm'); T.set('farm', { time: 'eve' }); T.thing('hatch', 126, { z: 2 }); let you = T.actor('you', { x: 8, z: 5 });
+      T.cam(100); await T.fade(1, 1); await T.say(null, 'The Heap is down. The yard is very quiet.'); await you.walk(86); you.set({ kneel: 1 }); await T.wait(0.4); await T.fade(0, 0.25);
+      await hatch(T); await T.fade(0, 0.2);
+      T.set('farm', { time: 'eve' }); T.thing('hatch', 126, { z: 2 }); you = T.actor('you', { x: 86, z: 5 }); T.cam(100);
+      const bram = T.actor('bram', { x: 120, z: 1, y: -40, clip: 0, dir: -1, vis: false, pose: { hold: 'fork', aF: 'point' } }),
         dessa = T.actor('dessa', { x: 133, z: 1, y: -40, clip: 0, dir: -1, vis: false }), wren = T.actor('wren', { x: 126, z: 1, y: -30, clip: 0, dir: -1, vis: false });
-      T.cam(100); await T.fade(1, 1); await T.say(null, 'The Heap is down. The yard is very quiet.');
-      await you.walk(86); await T.say(null, 'On the cellar door: a bell, drawn in chalk.');
-      you.set({ aF: 'fwd' }); await knock(T, 3); you.clear('aF'); await T.say(null, 'Three knocks. Somewhere below, a bolt slides.');
-      T.snd('slam'); T.shake(0.15); await rise(T, bram, 0.4);
+      await T.fade(1, 0.2); T.snd('slam'); T.shake(0.15); await rise(T, bram, 0.4);
       await bram.say("Back! I've a fork, and I'll... oh.", 1);
       bram.set({ aF: 'hold' }); await bram.say("You're no sleeper. You're from the wall.");
       await bram.walk(174, 22); bram.z = 5; bram.face(-1); T.cam(122, 0.8);
@@ -13350,7 +13459,8 @@ const SCENES = (() => {
       dessa.walk(150, 22).then(() => { dessa.z = 5; dessa.face(-1); });
       await rise(T, wren, 0.35); await wren.hop(4); wren.z = 5; await wren.walk(101, 46); you.set({ kneel: 1 }); T.cam(118, 0.6);
       await wren.say('Are you the bell? We hear you every night.', 2);
-      await wren.say("The grey lady drew that. She said you'd come.");
+      await wren.say('I knocked back. Did you hear me?', 2);
+      await wren.say("The grey lady drew the bell. She said you'd come.");
       await dessa.say('Agathe. She stopped one night. Left chalk and bread.');
       await bram.say('Then she walked on. Toward the old mill.');
       you.clear('kneel'); await bram.say("There's cut stone in my barn. Good stone.");
@@ -13617,7 +13727,7 @@ const SCENES = (() => {
       await T.card(`<small>Chapter ${ch.n + 1}</small><b>${nx ? nx.name : CS.NEXT}</b><small>${nx ? 'begins ' + (nx.at || 'in the ' + CFG.AREAS[ch.n].name) : 'the tram is waiting'}</small>`, 5);
     },
     /* shared by the later chapters' files */
-    kit: { title, mid, out, rise, knock, sleeper, ring },
+    kit: { title, mid, out, rise, knock, sleeper, ring, sleeve },
   };
 })();
 
@@ -14376,7 +14486,7 @@ Object.assign(SCENES, (() => {
    level 10. Pim knows more than he says, and says so with his pocket.
    ===================================================================== */
 Object.assign(SCENES, (() => {
-  const { out } = SCENES.kit, GY = 114;
+  const { out, sleeve } = SCENES.kit, GY = 114;
   const head = (T, n) => T.title(`Chapter 5 &#183; <b>${Road.lvl(n).name}</b>`);
   /* a child's mitten: knitted, red, with a number stitched in the cuff */
   const mitten = (T, x, y, o) => T.actor(null, Object.assign({ x, y, z: 8, draw: (c, X, Y) => { c.fillStyle = '#4a1420'; c.fillRect(X - 4, Y - 8, 8, 9); c.fillRect(X + 3, Y - 6, 3, 4); c.fillStyle = '#c8443c'; c.fillRect(X - 3, Y - 7, 6, 5); c.fillRect(X + 3, Y - 5, 2, 2); c.fillStyle = '#f08a7a'; c.fillRect(X - 3, Y - 7, 2, 2); c.fillStyle = '#f4ead0'; c.fillRect(X - 3, Y - 2, 6, 2); c.fillStyle = '#4a1420'; c.fillRect(X - 1, Y - 2, 1, 2); c.fillRect(X + 1, Y - 2, 1, 2); } }, o));
@@ -14400,7 +14510,6 @@ Object.assign(SCENES, (() => {
       Q.ell(14, 40, 8, 11, M.rope); Q.ell(14, 40, 5, 8, M.brown, -1); Q.rect(13, 25, 2, 5, M.iron); Q.rect(0, 68, 96, 4, M.wood); Q.rect(0, 72, 96, 2, M.woodD, -1); Q.rect(8, 58, 9, 10, M.glass); Q.rect(8, 57, 9, 2, M.brass); Q.rect(24, 62, 16, 6, M.iron); Q.rect(24, 62, 16, 1, M.iron, 2); Q.ball(60, 63, 6, 5, M.barleyD, 0); Q.rect(0, 90, 96, 8, M.woodD); Q.rect(50, 80, 22, 3, M.wood, 1); Q.rect(53, 83, 3, 8, M.woodD); Q.rect(66, 83, 3, 8, M.woodD); }, { outline: false });
     const bar = T.prop('th_bar', 92, 16, (Q, M) => { Q.rect(8, 6, 80, 5, M.iron); Q.rect(8, 6, 80, 1, M.grey, 2); Q.rect(8, 7, 80, 1, M.iron, 2); Q.rect(8, 10, 80, 1, M.iron, -2); Q.poly([[0, 1], [5, 0], [13, 5], [11, 11], [6, 8]], M.iron, 1); Q.line(0, 1, 11, 6, M.grey, 2); Q.poly([[86, 5], [91, 7], [91, 10], [86, 11]], M.iron, 1); });
     const fist = T.prop('th_fist', 18, 17, (Q, M) => { Q.ell(9, 8, 8, 7, M.leather); for (let i = 0; i < 4; i++) { Q.rect(3 + i * 3, 2 + (i === 0 || i === 3 ? 1 : 0), 2, 9, M.leather, 1); Q.rect(5 + i * 3, 3, 1, 8, M.leather, -2); } Q.rect(3, 12, 12, 2, M.leather, -1); Q.ell(13, 11, 3, 2, M.leather, 2); });
-    const sleeve = (c, x0, y0, x1, y1) => { const n = P(Math.hypot(x1 - x0, y1 - y0) / 2), nx = -(y1 - y0) / (n * 2), ny = (x1 - x0) / (n * 2); for (const [w, col, o] of [[9, '#141a1c', 0], [7.4, '#2f4a42', 0], [5, '#4d6e62', -1.6], [2, '#6f9384', -3.4]]) { c.fillStyle = col; for (let i = 0; i <= n; i++) { const k = i / n, r = w * (0.8 + k * 0.7), x = x0 + (x1 - x0) * k + nx * o, y = y0 + (y1 - y0) * k + ny * o; c.fillRect(P(x - r), P(y - r), P(r * 2), P(r * 2)); } } const L = n * 2, ux = (x1 - x0) / L, uy = (y1 - y0) / L; for (let d = 3; d < 17; d++) for (let e = -10; e <= 10; e++) { const lip = d < 6 || d > 14; if (Math.abs(e) > (lip ? 10 : 9)) continue; c.fillStyle = Math.abs(e) > (lip ? 9 : 8) || d === 3 || d === 16 ? '#140f1e' : lip ? '#a86c42' : e < -4 ? '#a86c42' : e > 5 ? '#54301c' : '#7a4a2c'; c.fillRect(P(x0 + ux * d - uy * e), P(y0 + uy * d + ux * e), 2, 2); } };
     const turned = (c, p, x, y, a, ax, ay, flip) => { c.save(); c.translate(P(x), P(y)); if (flip) c.scale(-1, 1); c.rotate(Math.round(a / 0.035) * 0.035); c.drawImage(p.c, -ax, -ay); c.restore(); };
 
     const boards = [[44, 0.02], [68, -0.03], [92, 0.015]].map(([y, a], i) => ({ i, x: 170, y, a, up: 0, side: 0, off: 0 }));
